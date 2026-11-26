@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipe de Aprovação · PhoneBox Local</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b1017; --panel: #121a25; --panel-2: #172130; --line: #26344a;
+    --text: #e8eef7; --muted: #93a4bb; --teal: #5eead4; --amber: #fbbf24;
+    --green: #34d399; --red: #f87171; --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: radial-gradient(1100px 600px at 12% -10%, #17324a 0%, transparent 60%),
+                radial-gradient(900px 500px at 100% 0%, #1b2a3f 0%, transparent 55%), var(--bg);
+    color: var(--text); font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  button { font: inherit; cursor: pointer; }
+  .app { max-width: 1480px; margin: 0 auto; padding: 24px clamp(14px, 3vw, 36px) 34px; }
+
+  header.bar {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 16px 20px;
+    margin-bottom: 18px; background: linear-gradient(120deg, #142031, #101722);
+    border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 12px 32px #0006;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand .mark { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center;
+    border-radius: 12px; background: #5eead420; border: 1px solid #5eead455; color: var(--teal); font-size: 21px; }
+  h1 { font-size: 19px; margin: 0; letter-spacing: -.2px; }
+  .brand p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+  .spacer { flex: 1 1 auto; }
+  .badge { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; background: #fbbf2418; border: 1px solid #fbbf2455; color: var(--amber); }
+  .badge.ok { background: #34d39918; border-color: #34d39955; color: var(--green); }
+  .badge.no { background: #f8717118; border-color: #f8717155; color: var(--red); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+  main { display: grid; grid-template-columns: 292px minmax(0, 1fr) 274px; gap: 16px; align-items: start; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: 0 10px 26px #0004; overflow: hidden; }
+  .panel > h2 { margin: 0; padding: 13px 16px; font-size: 12px; letter-spacing: .11em; text-transform: uppercase;
+    color: var(--muted); border-bottom: 1px solid var(--line); background: #0f1620; }
+
+  .team { padding: 8px; }
+  .member { padding: 9px; border-radius: 11px; transition: background .2s; }
+  .member + .member { margin-top: 4px; }
+  .member.active { background: var(--panel-2); }
+  .member.yes { background: #34d3990f; box-shadow: inset 3px 0 0 var(--green); }
+  .member.no { background: #f871710f; box-shadow: inset 3px 0 0 var(--red); }
+  .head { display: flex; align-items: center; gap: 10px; }
+  .member img { width: 42px; height: 42px; flex: 0 0 auto; border-radius: 50%; object-fit: cover;
+    background: #223; border: 2px solid var(--line); }
+  .member.active img, .member.yes img { border-color: var(--teal); box-shadow: 0 0 0 3px #5eead420; }
+  .who { min-width: 0; }
+  .who b { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .who span { display: block; color: var(--muted); font-size: 11px; }
+  .skills { display: flex; flex-wrap: wrap; gap: 4px; margin: 7px 0 0 52px; }
+  .skills i { font-style: normal; font-size: 10px; color: #9fd8cf; background: #5eead414;
+    border: 1px solid #5eead433; border-radius: 999px; padding: 1px 7px; }
+  .acts { display: flex; gap: 6px; margin: 8px 0 0 52px; }
+  .vote { padding: 4px 9px; border-radius: 7px; font-size: 11px; font-weight: 700;
+    background: #1d2a3a; border: 1px solid #33465f; color: #c8d6e6; }
+  .vote.yes { background: #34d39925; border-color: #34d39977; color: var(--green); }
+  .vote.no { background: #f8717125; border-color: #f8717177; color: var(--red); }
+  .seal { margin-left: auto; font-size: 15px; color: #4d5f76; }
+  .member.yes .seal { color: var(--green); } .member.no .seal { color: var(--red); }
+
+  .chat { height: min(66vh, 660px); display: flex; flex-direction: column; }
+  .stream { flex: 1; overflow: auto; padding: 16px 18px; scroll-behavior: smooth; }
+  .msg { display: flex; gap: 11px; margin: 0 0 15px; animation: rise .28s ease both; }
+  .msg img { width: 40px; height: 40px; flex: 0 0 auto; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+  .msg .body { min-width: 0; max-width: 82%; }
+  .msg .meta { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+  .msg .meta b { font-size: 13px; }
+  .msg .meta .role { font-size: 10px; text-transform: uppercase; letter-spacing: .07em; color: var(--teal);
+    background: #5eead414; padding: 2px 7px; border-radius: 999px; }
+  .msg .meta time { font-size: 11px; color: #6d8199; }
+  .msg .bubble { padding: 10px 13px; border-radius: 4px 12px 12px 12px; background: var(--panel-2);
+    border: 1px solid var(--line); color: #dbe6f3; }
+  .msg.chair .bubble { border-color: #5eead455; background: #16303a; }
+  .msg.system .bubble { border-color: #fbbf2455; background: #2a2417; color: #f4dcae; font-size: 13px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+  .typing { display: flex; gap: 4px; padding: 12px 2px 0; color: var(--muted); font-size: 12px; align-items: center; }
+  .typing i { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); animation: blink 1s infinite; }
+  .typing i:nth-child(2) { animation-delay: .18s; } .typing i:nth-child(3) { animation-delay: .36s; }
+  @keyframes blink { 0%, 60%, 100% { opacity: .25; } 30% { opacity: 1; } }
+  .controls { display: flex; gap: 9px; padding: 12px 16px; border-top: 1px solid var(--line); background: #0f1620; flex-wrap: wrap; }
+  .btn { padding: 9px 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel-2);
+    color: var(--text); font-weight: 600; font-size: 13px; }
+  .btn:hover { border-color: #466; }
+  .btn.primary { background: #5eead4; color: #06231f; border-color: #5eead4; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+  .decision { padding: 14px; }
+  .service { font-size: 12px; color: var(--muted); border-bottom: 1px dashed var(--line); padding-bottom: 12px; margin-bottom: 12px; }
+  .service b { color: var(--text); }
+  .checks { list-style: none; margin: 0; padding: 0; }
+  .checks li { display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; margin-bottom: 10px; color: #cbd7e6; }
+  .checks .ico { flex: 0 0 auto; width: 17px; text-align: center; }
+  .checks .ok { color: var(--green); } .checks .cond { color: var(--amber); }
+  .checks small { display: block; color: #7d90a8; font-size: 11px; }
+  .tally { margin-top: 14px; padding: 12px; border-radius: 10px; text-align: center; background: #0f1620; border: 1px solid var(--line); }
+  .tally .num { font-size: 25px; font-weight: 800; color: var(--green); letter-spacing: -.5px; }
+  .tally .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+  .verdict { margin-top: 12px; padding: 12px; border-radius: 10px; display: none; font-size: 13px; }
+  .verdict.show { display: block; }
+  .verdict.yes { background: #34d39918; border: 1px solid #34d39966; color: var(--green); }
+  .verdict.no { background: #f8717118; border: 1px solid #f8717166; color: var(--red); }
+  .verdict ol { margin: 8px 0 0; padding-left: 18px; font-size: 12px; color: #cfe9dd; }
+  footer { margin-top: 16px; color: #73869e; font-size: 11.5px; text-align: center; }
+
+  @media (max-width: 1120px) { main { grid-template-columns: 250px minmax(0, 1fr); } .decision { grid-column: 1 / -1; } }
+  @media (max-width: 720px) {
+    main { grid-template-columns: 1fr; }
+    .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .chat { height: 62vh; } .msg .body { max-width: 88%; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">✣</div>
+      <div><h1>Equipe de Aprovação · PhoneBox Local</h1>
+      <p>Dez agentes com habilidades próprias — cada um autoriza ou rejeita a publicação</p></div>
+    </div>
+    <div class="spacer"></div>
+    <span class="badge" id="status"><span class="dot"></span> Aguardando autorizações</span>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="equipe-title">
+      <h2 id="equipe-title">Equipe · 10 agentes</h2>
+      <div class="team" id="team"></div>
+    </section>
+
+    <section class="panel chat" aria-labelledby="dialogo-title">
+      <h2 id="dialogo-title">Caixa de diálogo</h2>
+      <div class="stream" id="stream" role="log" aria-live="polite" aria-label="Conversa da equipe"></div>
+      <div class="controls">
+        <button class="btn primary" id="start">Iniciar reunião</button>
+        <button class="btn" id="all">Autorizar todos</button>
+        <button class="btn" id="record" disabled>Registrar ata</button>
+        <button class="btn" id="copy" disabled>Copiar ata</button>
+        <button class="btn" id="reset">Reiniciar</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="decisao-title">
+      <h2 id="decisao-title">Serviço em análise</h2>
+      <div class="decision">
+        <div class="service"><b>PhoneBox Agent 0.9.30</b><br>
+          <code>127.0.0.1:8765</code> · USB/local · self-contained win-x64<br>J7 (0.9.29) fora desta mudança.
+        </div>
+        <ul class="checks">
+          <li><span class="ico ok">✓</span><span>Build net10.0 com 0 erros.<small>Sem runtime externo.</small></span></li>
+          <li><span class="ico ok">✓</span><span>Sem segredos em logs.<small>Config ativa nunca exibida.</small></span></li>
+          <li><span class="ico ok">✓</span><span>Escopo USB/localhost.<small>Sem firewall, UAC ou deploy remoto.</small></span></li>
+          <li><span class="ico ok">✓</span><span>Sessões só com metadados.<small>Sem prompts, respostas ou args.</small></span></li>
+          <li><span class="ico cond">!</span><span>Condição 1 — QA<small>Rodar <code>dotnet test</code> antes do publish.</small></span></li>
+          <li><span class="ico cond">!</span><span>Condição 2 — DevOps<small>Backup do exe e reinício controlado.</small></span></li>
+          <li><span class="ico cond">!</span><span>TI<small>Firewall/UAC permanecem com o TI.</small></span></li>
+        </ul>
+        <div class="tally"><div class="num" id="votes">0/10</div><div class="lbl">Autorizações</div></div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+    </section>
+  </main>
+  <footer>Esta página registra a decisão da equipe; ela não publica nem reinicia o serviço.</footer>
+</div>
+
+<script>
+const agents = [
+  { f:'01_Humberto_Ribeiro.png', n:'Humberto Ribeiro', r:'Coordenação', k:['Pauta','Decisão','Ata'] },
+  { f:'02_Carla_Souza.png', n:'Carla Souza', r:'Segurança', k:['Segredos','Logs','Auth'] },
+  { f:'03_Lucas_Ferreira.png', n:'Lucas Ferreira', r:'Backend / .NET', k:['Build','Endpoint','Parsing'] },
+  { f:'04_Amanda_Lima.png', n:'Amanda Lima', r:'QA', k:['Testes','Regressão'] },
+  { f:'05_Jose_Santos.png', n:'José Santos', r:'DevOps', k:['Publish','Backup','Rollback'] },
+  { f:'06_Juliana_Alves.png', n:'Juliana Alves', r:'Produto', k:['Escopo','Valor'] },
+  { f:'07_Roberto_Silva.png', n:'Roberto Silva', r:'Infra / Rede', k:['Localhost','ADB','Firewall'] },
+  { f:'08_Fernanda_Costa.png', n:'Fernanda Costa', r:'UX', k:['Visual','Acessibilidade'] },
+  { f:'09_Thiago_Oliveira.png', n:'Thiago Oliveira', r:'Operações', k:['Validação','Monitoramento'] },
+  { f:'10_Patricia_Mendes.png', n:'Patricia Mendes', r:'TI / Compliance', k:['Registro','Política','TI'] },
+];
+const script = [
+  [0, 'Pauta única: publicar o agente local PhoneBox 0.9.30 no PC. Escopo USB e localhost, sem firewall, sem UAC.'],
+  [1, 'Minha habilidade é proteger segredos: revisei logs e config; nada de token, senha ou webhook é impresso.'],
+  [2, 'Como backend: build net10.0 com 0 erros; o cartão do OpenCode é de presença, sem percentual inventado.'],
+  [3, 'Como QA: ainda não rodamos dotnet test. Autorizo com a condição de o teste passar antes do publish.'],
+  [4, 'Como DevOps: backup do PhoneBoxAgent.exe antes de substituir e reinício controlado é a outra condição.'],
+  [5, 'Escopo de produto ok: quotas, OpenClaude, sessões e página nova no celular.'],
+  [6, 'Só 127.0.0.1:8765 e ADB USB; as regras Block de firewall ficam com o TI.'],
+  [7, 'Visual revisado: presença com selo ✓ e habilidades de cada agente visíveis na equipe.'],
+  [8, 'Depois do publish valido /api/quotas, a página OpenCode e o arquivo de sessões.'],
+  [9, 'Registro: sem commit, push ou PR. A ata precisa listar as habilidades usadas e as condições.'],
+  [0, 'Votação foi registrada um a um. Cada agente autorizou com suas próprias habilidades.'],
+];
+const $ = id => document.getElementById(id);
+const stream = $('stream'), teamEl = $('team'), statusEl = $('status');
+const startBtn = $('start'), allBtn = $('all'), recordBtn = $('record'), copyBtn = $('copy'), resetBtn = $('reset');
+const votesEl = $('votes'), verdictEl = $('verdict');
+let timers = [], decisions = Array(10).fill(null), finished = false, ata = '';
+
+function img(i) { const e = document.createElement('img'); e.src = '/panel/' + agents[i].f; e.alt = ''; return e; }
+function renderTeam() {
+  teamEl.innerHTML = '';
+  agents.forEach((a, i) => {
+    const row = document.createElement('div');
+    row.className = 'member' + (decisions[i] === true ? ' yes' : decisions[i] === false ? ' no' : '');
+    row.id = 'm' + i;
+    const head = document.createElement('div'); head.className = 'head';
+    head.appendChild(img(i));
+    const who = document.createElement('div'); who.className = 'who';
+    const b = document.createElement('b'); b.textContent = a.n;
+    const s = document.createElement('span'); s.textContent = a.r;
+    who.append(b, s);
+    const seal = document.createElement('span'); seal.className = 'seal';
+    seal.textContent = decisions[i] === true ? '✓' : decisions[i] === false ? '✕' : '○';
+    head.append(who, seal);
+    const skills = document.createElement('div'); skills.className = 'skills';
+    a.k.forEach(k => { const tag = document.createElement('i'); tag.textContent = k; skills.appendChild(tag); });
+    const acts = document.createElement('div'); acts.className = 'acts';
+    const yes = document.createElement('button'); yes.className = 'vote' + (decisions[i] === true ? ' yes' : '');
+    yes.textContent = '✓ Autorizar'; yes.setAttribute('aria-label', 'Autorizar ' + a.n);
+    yes.onclick = () => decide(i, true);
+    const no = document.createElement('button'); no.className = 'vote' + (decisions[i] === false ? ' no' : '');
+    no.textContent = '✕ Rejeitar'; no.setAttribute('aria-label', 'Rejeitar ' + a.n);
+    no.onclick = () => decide(i, false);
+    acts.append(yes, no);
+    row.append(head, skills, acts);
+    teamEl.appendChild(row);
+  });
+}
+function decide(i, value) {
+  decisions[i] = value;
+  renderTeam();
+  updateTally();
+}
+function updateTally() {
+  const yes = decisions.filter(d => d === true).length;
+  const no = decisions.filter(d => d === false).length;
+  votesEl.textContent = yes + '/10';
+  finished = no === 0 && yes === 10;
+  recordBtn.disabled = !finished;
+  statusEl.classList.remove('ok', 'no');
+  if (no > 0) { statusEl.classList.add('no'); statusEl.innerHTML = '<span class="dot"></span> ' + no + ' rejeição(ões)'; }
+  else if (finished) { statusEl.classList.add('ok'); statusEl.innerHTML = '<span class="dot"></span> Aprovado com condições'; }
+  else { statusEl.innerHTML = '<span class="dot"></span> Aguardando autorizações'; }
+  if (no > 0) {
+    verdictEl.className = 'verdict show no';
+    verdictEl.innerHTML = '<b>REPROVADO</b><div>Há ' + no + ' rejeição(ões). Revise antes de publicar.</div>';
+  } else if (finished) {
+    verdictEl.className = 'verdict show yes';
+    verdictEl.innerHTML = '<b>APROVADO COM CONDIÇÕES</b><ol><li>Testes verdes antes de substituir o executável.</li>' +
+      '<li>Backup do exe e reinício controlado do agente.</li><li>Firewall/UAC ficam com o TI.</li></ol>';
+  } else { verdictEl.className = 'verdict'; verdictEl.innerHTML = ''; }
+  if (finished) ata = buildAta(); else ata = '';
+  copyBtn.disabled = !finished;
+}
+function addMessage(i, text) {
+  const a = agents[i];
+  const wrap = document.createElement('div'); wrap.className = 'msg' + (i === 0 ? ' chair' : '');
+  wrap.appendChild(img(i));
+  const body = document.createElement('div'); body.className = 'body';
+  const meta = document.createElement('div'); meta.className = 'meta';
+  const name = document.createElement('b'); name.textContent = a.n;
+  const role = document.createElement('span'); role.className = 'role'; role.textContent = a.r + ' · ' + a.k.join(' / ');
+  const time = document.createElement('time'); time.textContent = new Date().toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' });
+  meta.append(name, role, time);
+  const bubble = document.createElement('div'); bubble.className = 'bubble'; bubble.textContent = text;
+  body.append(meta, bubble); wrap.appendChild(body);
+  stream.appendChild(wrap); stream.scrollTop = stream.scrollHeight;
+  const row = $('m' + i); if (row) row.classList.add('active');
+}
+function wait(ms) { return new Promise(r => { const t = setTimeout(r, ms); timers.push(t); }); }
+function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+async function run() {
+  clearTimers(); stream.innerHTML = ''; startBtn.disabled = true;
+  const sys = document.createElement('div'); sys.className = 'msg system';
+  const sb = document.createElement('div'); sb.className = 'bubble';
+  sb.textContent = 'Ata aberta · PhoneBox 0.9.30 · 127.0.0.1:8765 · USB/local.';
+  sys.appendChild(sb); stream.appendChild(sys);
+  for (const [i, text] of script) {
+    const t = document.createElement('div'); t.className = 'typing';
+    t.innerHTML = '<span>' + agents[i].n + ' está escrevendo</span><i></i><i></i><i></i>';
+    stream.appendChild(t); stream.scrollTop = stream.scrollHeight;
+    await wait(520); t.remove(); addMessage(i, text); await wait(300);
+  }
+  startBtn.disabled = false;
+}
+function buildAta() {
+  const now = new Date().toLocaleString('pt-BR');
+  const linhas = agents.map((a, i) =>
+    '- ' + a.n + ' [' + a.r + '] · habilidades: ' + a.k.join(', ') + ' · AUTORIZADO' +
+    (i === 3 ? ' (condição: dotnet test)' : i === 4 ? ' (condição: backup do exe)' : ''));
+  return ['ATA DE APROVAÇÃO — PHONEBOX LOCAL', 'Data: ' + now,
+    'Serviço: PhoneBox Agent 0.9.30 · 127.0.0.1:8765 · USB/localhost',
+    'Autorizações: 10/10 · Rejeições: 0', 'Decisão: APROVADO COM CONDIÇÕES', '',
+    'Condições:', '1. Rodar dotnet test antes de substituir o executável.',
+    '2. Backup do PhoneBoxAgent.exe e reinício controlado.',
+    '3. Firewall/UAC com o TI; sem commit, push ou PR.', '',
+    'Habilidades e posições:', ...linhas].join('\n');
+}
+startBtn.onclick = run;
+allBtn.onclick = () => { decisions = decisions.map(() => true); renderTeam(); updateTally(); };
+resetBtn.onclick = () => { clearTimers(); stream.innerHTML = ''; decisions = Array(10).fill(null);
+  ata = ''; renderTeam(); updateTally(); startBtn.disabled = false; };
+recordBtn.onclick = () => { if (finished) copyBtn.disabled = false; };
+copyBtn.onclick = async () => {
+  if (!ata) return;
+  try { await navigator.clipboard.writeText(ata); copyBtn.textContent = 'Ata copiada ✓'; }
+  catch (_) { const ta = document.createElement('textarea'); ta.value = ata; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); copyBtn.textContent = 'Ata copiada ✓'; }
+};
+renderTeam(); updateTally();
+</script>
+</body>
+</html>

@@ -1,32 +1,1218 @@
 [
-  {"id": "home", "title": "Home", "icon": "\ud83c\udfe0", "desc": "Clock, weather, now playing and PC tiles.", "widgets": [{"type": "clock", "x": 0, "y": 0, "w": 6, "h": 4, "options": {"status": true, "weather": true}}, {"type": "media", "x": 6, "y": 0, "w": 6, "h": 4}, {"type": "stat", "x": 0, "y": 4, "w": 3, "h": 2, "options": {"metric": "cpu"}}, {"type": "stat", "x": 3, "y": 4, "w": 3, "h": 2, "options": {"metric": "gpu"}}, {"type": "stat", "x": 6, "y": 4, "w": 3, "h": 2, "options": {"metric": "ram"}}, {"type": "stat", "x": 9, "y": 4, "w": 3, "h": 2, "options": {"metric": "net"}}]},
-  {"id": "ai", "title": "AI quotas", "icon": "\u2733\ufe0f", "desc": "Claude, Codex and Grok usage limits.", "widgets": [{"type": "quotas", "x": 0, "y": 0, "w": 12, "h": 6, "options": {"providers": ["claude", "codex", "antigravity", "grok"], "rotate": true, "pageSize": 2, "rotateInterval": 8}}]},
-  {"id": "codexbar", "title": "CodexBar", "icon": "\ud83e\udded", "desc": "AI provider quotas, reset times and burn rates from CodexBar.", "widgets": [{"type": "quotas", "x": 0, "y": 0, "w": 12, "h": 6, "options": {"providers": ["claude", "codex", "antigravity", "grok"], "rotate": true, "pageSize": 2, "rotateInterval": 8}}]},
-  {"id": "work", "title": "Sessions", "icon": "\ud83e\udd16", "desc": "AI coding sessions and GitHub.", "widgets": [{"type": "sessions", "x": 0, "y": 0, "w": 7, "h": 6}, {"type": "github", "x": 7, "y": 0, "w": 5, "h": 6}]},
-  {"id": "system", "title": "System", "icon": "\ud83d\udcca", "desc": "CPU, GPU, memory and network charts.", "widgets": [{"type": "chart", "x": 0, "y": 0, "w": 6, "h": 3, "options": {"metrics": ["cpu"]}}, {"type": "chart", "x": 6, "y": 0, "w": 6, "h": 3, "options": {"metrics": ["gpu"]}}, {"type": "meters", "x": 0, "y": 3, "w": 6, "h": 3}, {"type": "chart", "x": 6, "y": 3, "w": 6, "h": 3, "options": {"metrics": ["down", "up"]}}]},
-  {"id": "procs", "title": "Processes", "icon": "\u2699\ufe0f", "desc": "Heaviest apps, end one instance or all.", "widgets": [{"type": "processes", "x": 0, "y": 0, "w": 12, "h": 6}]},
-  {"id": "deck", "title": "Shortcuts", "icon": "\ud83c\udf9b\ufe0f", "desc": "Stream Deck–style keys.", "widgets": [{"type": "shortcuts", "x": 0, "y": 0, "w": 12, "h": 6, "options": {"columns": 4}}]},
-  {"id": "music", "title": "Music", "icon": "\ud83c\udfb5", "desc": "Big now-playing card with clock and forecast.", "widgets": [{"type": "media", "x": 0, "y": 0, "w": 8, "h": 6}, {"type": "clock", "x": 8, "y": 0, "w": 4, "h": 2, "options": {"status": false, "weather": false}}, {"type": "forecast", "x": 8, "y": 2, "w": 4, "h": 4, "options": {"mode": "daily"}}]},
-  {"id": "clock", "title": "Clock", "icon": "\ud83d\udd70\ufe0f", "desc": "Full-screen clock with world clocks.", "widgets": [{"type": "clock", "x": 0, "y": 0, "w": 12, "h": 4, "options": {"status": false, "weather": true}}, {"type": "worldclock", "x": 0, "y": 4, "w": 12, "h": 2}]},
-  {"id": "focus", "title": "Focus", "icon": "\ud83c\udf45", "desc": "Pomodoro timer, note and clock.", "widgets": [{"type": "pomodoro", "x": 0, "y": 0, "w": 5, "h": 6}, {"type": "note", "x": 5, "y": 0, "w": 7, "h": 4, "options": {"text": "Today:\n• \n• \n• "}}, {"type": "clock", "x": 5, "y": 4, "w": 7, "h": 2, "options": {"status": false, "weather": false}}]},
-  {"id": "world", "title": "World", "icon": "\ud83c\udf0d", "desc": "World clocks, forecast and calendar.", "widgets": [{"type": "worldclock", "x": 0, "y": 0, "w": 12, "h": 2}, {"type": "forecast", "x": 0, "y": 2, "w": 8, "h": 4, "options": {"mode": "hourly"}}, {"type": "calendar", "x": 8, "y": 2, "w": 4, "h": 4}]},
-  {"id": "dashboard", "title": "Dashboard", "icon": "\ud83e\udded", "desc": "Gauges, clock, media and a few keys.", "widgets": [{"type": "clock", "x": 0, "y": 0, "w": 4, "h": 3, "options": {"status": false, "weather": true}}, {"type": "gauge", "x": 4, "y": 0, "w": 2, "h": 3, "options": {"metric": "cpu"}}, {"type": "gauge", "x": 6, "y": 0, "w": 2, "h": 3, "options": {"metric": "gpu"}}, {"type": "gauge", "x": 8, "y": 0, "w": 2, "h": 3, "options": {"metric": "ram"}}, {"type": "gauge", "x": 10, "y": 0, "w": 2, "h": 3, "options": {"metric": "gputemp"}}, {"type": "media", "x": 0, "y": 3, "w": 6, "h": 3}, {"type": "shortcuts", "x": 6, "y": 3, "w": 6, "h": 3, "options": {"columns": 3}}]},
-  {"id": "devops", "title": "DevOps", "icon": "\ud83d\udee0\ufe0f", "desc": "Command widgets, sessions and GitHub.", "widgets": [{"type": "command", "x": 0, "y": 0, "w": 4, "h": 2, "options": {"title": "Docker containers", "command": "(docker ps -q 2>$null | Measure-Object).Count", "interval": 30, "commandUnix": "docker ps -q 2>/dev/null | wc -l | tr -d ' '"}}, {"type": "command", "x": 4, "y": 0, "w": 4, "h": 2, "options": {"title": "Free disk space", "command": "'{0:N0} GB' -f ((Get-PSDrive C).Free / 1GB)", "interval": 120, "commandUnix": "df -h / | awk 'NR==2{print $4}'"}}, {"type": "gauge", "x": 8, "y": 0, "w": 2, "h": 2, "options": {"metric": "cpu"}}, {"type": "gauge", "x": 10, "y": 0, "w": 2, "h": 2, "options": {"metric": "ram"}}, {"type": "sessions", "x": 0, "y": 2, "w": 7, "h": 4}, {"type": "github", "x": 7, "y": 2, "w": 5, "h": 4}]},
-  {"id": "feeds", "title": "Feeds", "icon": "\ud83d\udce1", "desc": "Values and notifications pushed in through the webhook API.", "widgets": [{"type": "push", "x": 0, "y": 0, "w": 3, "h": 2, "options": {"key": "temperature", "title": "Room", "unit": "°C"}}, {"type": "push", "x": 3, "y": 0, "w": 3, "h": 2, "options": {"key": "build", "title": "Build"}}, {"type": "push", "x": 6, "y": 0, "w": 3, "h": 2, "options": {"key": "deploy", "title": "Deploy"}}, {"type": "push", "x": 9, "y": 0, "w": 3, "h": 2, "options": {"key": "progress", "title": "Progress", "style": "gauge", "unit": "%"}}, {"type": "push", "x": 0, "y": 2, "w": 6, "h": 4, "options": {"key": "todo", "title": "To do", "style": "list"}}, {"type": "inbox", "x": 6, "y": 2, "w": 6, "h": 4}]},
-  {"id": "ambient", "title": "Ambient", "icon": "\ud83c\udf05", "desc": "Analog clock, sun & moon, air quality, a quote and the week's weather.", "widgets": [{"type": "analog", "x": 0, "y": 0, "w": 4, "h": 6, "options": {"numbers": true}}, {"type": "sun", "x": 4, "y": 0, "w": 4, "h": 3}, {"type": "air", "x": 4, "y": 3, "w": 4, "h": 3}, {"type": "quote", "x": 8, "y": 0, "w": 4, "h": 3}, {"type": "forecast", "x": 8, "y": 3, "w": 4, "h": 3, "options": {"mode": "daily"}}]},
-  {"id": "markets", "title": "Markets", "icon": "\ud83d\udcb1", "desc": "Exchange rates, crypto prices and Hacker News.", "widgets": [{"type": "exchange", "x": 0, "y": 0, "w": 6, "h": 3}, {"type": "crypto", "x": 6, "y": 0, "w": 6, "h": 3}, {"type": "hackernews", "x": 0, "y": 3, "w": 12, "h": 3}]},
-  {"id": "daily", "title": "Daily", "icon": "\u2705", "desc": "Checklist, time progress, a quick timer, a stopwatch and a counter.", "widgets": [{"type": "checklist", "x": 0, "y": 0, "w": 4, "h": 6}, {"type": "progress", "x": 4, "y": 0, "w": 4, "h": 3}, {"type": "timer", "x": 8, "y": 0, "w": 4, "h": 3}, {"type": "counter", "x": 4, "y": 3, "w": 3, "h": 3}, {"type": "stopwatch", "x": 7, "y": 3, "w": 5, "h": 3}]},
-  {"id": "status", "title": "Status", "icon": "\ud83c\udfaf", "desc": "Quota rings, phone battery, top processes, volume and sessions.", "widgets": [{"type": "quotaring", "x": 0, "y": 0, "w": 3, "h": 3, "options": {"provider": "claude", "limit": "0"}}, {"type": "quotaring", "x": 3, "y": 0, "w": 3, "h": 3, "options": {"provider": "claude", "limit": "1"}}, {"type": "quotaring", "x": 6, "y": 0, "w": 3, "h": 3, "options": {"provider": "codex", "limit": "0"}}, {"type": "battery", "x": 9, "y": 0, "w": 3, "h": 3}, {"type": "topprocs", "x": 0, "y": 3, "w": 5, "h": 3}, {"type": "volume", "x": 5, "y": 3, "w": 2, "h": 3}, {"type": "sessions", "x": 7, "y": 3, "w": 5, "h": 3}]},
-  {"id": "calm", "title": "Calm", "icon": "\ud83e\udec1", "desc": "Breathing exercise, a clock face and a quote.", "widgets": [{"type": "breathe", "x": 0, "y": 0, "w": 7, "h": 6}, {"type": "analog", "x": 7, "y": 0, "w": 5, "h": 4}, {"type": "quote", "x": 7, "y": 4, "w": 5, "h": 2}]},
-  {"id": "nightstand", "title": "Nightstand", "icon": "\ud83d\udecf\ufe0f", "desc": "The time in words, the moon, tomorrow's weather and the phone's battery.", "widgets": [{"type": "wordclock", "x": 0, "y": 0, "w": 8, "h": 4}, {"type": "moon", "x": 8, "y": 0, "w": 4, "h": 2}, {"type": "chargecare", "x": 8, "y": 2, "w": 4, "h": 2}, {"type": "forecast", "x": 0, "y": 4, "w": 12, "h": 2}]},
-  {"id": "planner", "title": "Planner", "icon": "\ud83d\uddd3\ufe0f", "desc": "Next event, this month, the agenda and a daily checklist.", "widgets": [{"type": "nextup", "x": 0, "y": 0, "w": 4, "h": 3}, {"type": "calendar", "x": 0, "y": 3, "w": 4, "h": 3}, {"type": "agenda", "x": 4, "y": 0, "w": 4, "h": 6}, {"type": "checklist", "x": 8, "y": 0, "w": 4, "h": 6, "options": {"title": "Today", "daily": true}}]},
-  {"id": "automation", "title": "Automation", "icon": "\u26a1", "desc": "Your rules and what they push: on-air sign, webhook values and the notification inbox.", "widgets": [{"type": "rules", "x": 0, "y": 0, "w": 4, "h": 6}, {"type": "onair", "x": 4, "y": 0, "w": 4, "h": 2}, {"type": "push", "x": 4, "y": 2, "w": 2, "h": 2, "options": {"key": "temperature", "title": "Temperature", "unit": "°C"}}, {"type": "push", "x": 6, "y": 2, "w": 2, "h": 2, "options": {"key": "build", "title": "Build"}}, {"type": "batteries", "x": 4, "y": 4, "w": 4, "h": 2}, {"type": "inbox", "x": 8, "y": 0, "w": 4, "h": 6}]},
-  {"id": "weekend", "title": "Weekend", "icon": "\ud83c\udfd6\ufe0f", "desc": "Weather for the days ahead, music, the moon, the time around the world and a quote.", "widgets": [{"type": "forecast", "x": 0, "y": 0, "w": 6, "h": 3}, {"type": "media", "x": 6, "y": 0, "w": 6, "h": 3}, {"type": "moon", "x": 0, "y": 3, "w": 4, "h": 3}, {"type": "analog", "x": 4, "y": 3, "w": 3, "h": 3}, {"type": "quote", "x": 7, "y": 3, "w": 5, "h": 3}]},
-  {"id": "focuswork", "title": "Deep work", "icon": "\ud83c\udfa7", "desc": "A focus timer, what is next on the calendar, the AI sessions and your quota.", "widgets": [{"type": "pomodoro", "x": 0, "y": 0, "w": 4, "h": 4}, {"type": "nextup", "x": 0, "y": 4, "w": 4, "h": 2}, {"type": "sessions", "x": 4, "y": 0, "w": 5, "h": 6}, {"type": "quotaring", "x": 9, "y": 0, "w": 3, "h": 3}, {"type": "rules", "x": 9, "y": 3, "w": 3, "h": 3}]},
-  {"id": "audio-deck", "title": "Audio deck", "icon": "\ud83c\udf9b\ufe0f", "desc": "Audio deck with configurable controls.", "widgets": [{"type": "audio-mixer", "x": 0, "y": 0, "w": 6, "h": 6}, {"type": "microphone", "x": 6, "y": 0, "w": 6, "h": 3}, {"type": "media-remote", "x": 6, "y": 3, "w": 6, "h": 3}]},
-  {"id": "stream-deck", "title": "Streaming deck", "icon": "\ud83c\udf9b\ufe0f", "desc": "Streaming deck with configurable controls.", "widgets": [{"type": "obs-scenes", "x": 0, "y": 0, "w": 6, "h": 6}, {"type": "obs-mixer", "x": 6, "y": 0, "w": 6, "h": 3}, {"type": "obs-recording", "x": 6, "y": 3, "w": 6, "h": 3}]},
-  {"id": "meeting-deck", "title": "Meeting deck", "icon": "\ud83c\udf9b\ufe0f", "desc": "Meeting deck with configurable controls.", "widgets": [{"type": "meeting-controls", "x": 0, "y": 0, "w": 6, "h": 6}, {"type": "meeting-status", "x": 6, "y": 0, "w": 6, "h": 3}, {"type": "meeting-timer", "x": 6, "y": 3, "w": 6, "h": 3}]},
-  {"id": "development-deck", "title": "Development deck", "icon": "\ud83c\udf9b\ufe0f", "desc": "Development deck with configurable controls.", "widgets": [{"type": "task-runner", "x": 0, "y": 0, "w": 6, "h": 6}, {"type": "dev-servers", "x": 6, "y": 0, "w": 6, "h": 3}, {"type": "docker", "x": 6, "y": 3, "w": 6, "h": 3}]},
-  {"id": "music-deck", "title": "Music deck", "icon": "\ud83c\udf9b\ufe0f", "desc": "Music deck with configurable controls.", "widgets": [{"type": "media-remote", "x": 0, "y": 0, "w": 6, "h": 6}, {"type": "media-queue", "x": 6, "y": 0, "w": 6, "h": 3}, {"type": "soundboard", "x": 6, "y": 3, "w": 6, "h": 3}]},
-  {"id": "system-deck", "title": "Computer controls", "icon": "\ud83c\udf9b\ufe0f", "desc": "Computer controls with configurable controls.", "widgets": [{"type": "app-dock", "x": 0, "y": 0, "w": 6, "h": 6}, {"type": "brightness", "x": 6, "y": 0, "w": 6, "h": 3}, {"type": "audio-profiles", "x": 6, "y": 3, "w": 6, "h": 3}]}
+  {
+    "id": "home",
+    "title": "Home",
+    "icon": "🏠",
+    "desc": "Clock, weather, now playing and PC tiles.",
+    "widgets": [
+      {
+        "type": "clock",
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4,
+        "options": {
+          "status": true,
+          "weather": true
+        }
+      },
+      {
+        "type": "media",
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      {
+        "type": "stat",
+        "x": 0,
+        "y": 4,
+        "w": 3,
+        "h": 2,
+        "options": {
+          "metric": "cpu"
+        }
+      },
+      {
+        "type": "stat",
+        "x": 3,
+        "y": 4,
+        "w": 3,
+        "h": 2,
+        "options": {
+          "metric": "gpu"
+        }
+      },
+      {
+        "type": "stat",
+        "x": 6,
+        "y": 4,
+        "w": 3,
+        "h": 2,
+        "options": {
+          "metric": "ram"
+        }
+      },
+      {
+        "type": "stat",
+        "x": 9,
+        "y": 4,
+        "w": 3,
+        "h": 2,
+        "options": {
+          "metric": "net"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ai",
+    "title": "AI quotas",
+    "icon": "✳️",
+    "desc": "Claude, Codex, Grok, OpenCode and OpenClaude cards.",
+    "widgets": [
+      {
+        "id": "ai_quotas_moderno",
+        "type": "html",
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 6,
+        "options": {
+          "html": "<style>\n  .aq{height:100%;overflow:auto;padding:4px 10px 3px;color:#eef3fb;font:12px/1.35 system-ui,-apple-system,\"Segoe UI\",sans-serif;\n    background:radial-gradient(900px 380px at 12% -15%,#3b2f6b55,transparent 65%),radial-gradient(760px 340px at 100% 0%,#0e749055,transparent 60%),linear-gradient(160deg,#101726,#0a0f1a 70%)}\n  .aq::-webkit-scrollbar{display:none}\n  .aq .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:3px}\n  .aq .brand{display:flex;flex-direction:column;min-width:0}\n  .aq .brand b{font-size:14px;letter-spacing:.14em;font-weight:800;line-height:1.1}\n  .aq .brand span{font-size:10px;color:#8fa2bd;white-space:nowrap}\n  .aq .live{display:flex;align-items:center;gap:6px;flex:0 0 auto;padding:4px 9px;border-radius:999px;border:1px solid #334a68;background:#1b2940aa;color:#cbd9ec;font-size:10px;white-space:nowrap}\n  .aq .live i{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:aqp 2.2s infinite}\n  .aq .live.err i{background:#fb7185;box-shadow:0 0 8px #fb7185}\n  @keyframes aqp{50%{opacity:.45;transform:scale(.82)}}\n  .aq .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;align-content:start}\n  @media(max-width:400px){.aq .grid{grid-template-columns:1fr}}\n  .aq .card{position:relative;overflow:hidden;min-width:0;padding:5px 8px 4px;border-radius:13px;border:1px solid #ffffff14;\n    background:linear-gradient(155deg,#ffffff0d,#ffffff04);box-shadow:0 8px 24px #00000026;backdrop-filter:blur(4px)}\n  .aq .card:before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--ac),transparent 78%)}\n  .aq .top{display:flex;align-items:center;gap:7px;min-width:0;margin-bottom:5px}\n  .aq .logo{flex:0 0 auto;width:25px;height:25px;display:grid;place-items:center;border-radius:8px;font-size:14px;font-weight:800;\n    color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent);border:1px solid color-mix(in srgb,var(--ac) 42%,transparent)}\n  .aq .nm{display:flex;flex-direction:column;min-width:0;flex:1}\n  .aq .nm b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n  .aq .nm small{font-size:9px;color:#91a3bc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n  .aq .up{flex:0 0 auto;font-size:9px;color:#7f91aa}\n  .aq .mid{display:flex;align-items:center;gap:10px;min-width:0}\n  .aq .ring{flex:0 0 48px;width:48px;height:48px;position:relative}\n  .aq .ring svg{width:100%;height:100%;transform:rotate(-90deg)}\n  .aq .ring circle{fill:none;stroke-width:6}\n  .aq .ring .bg{stroke:#ffffff12}\n  .aq .ring .fg{stroke:var(--ac);stroke-linecap:round;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--ac) 55%,transparent))}\n  .aq .ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:14px;font-weight:800;line-height:1}\n  .aq .ring small{font-size:9px;color:#9fb0c8;font-weight:600}\n  .aq .mi{display:flex;flex-direction:column;gap:2px;min-width:0}\n  .aq .mi>b{font-size:11px;color:#e6edf8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n  .aq .mi>small{font-size:9px;color:#8fa2bd}\n  .aq .cnt{font-size:9px;color:var(--ac)}\n  .aq .lims{display:flex;flex-direction:column;gap:2px;margin-top:5px;padding-top:4px;border-top:1px solid #ffffff0e}\n  .aq .lim{display:grid;grid-template-columns:minmax(0,1fr) 40px 26px;align-items:center;gap:4px;font-size:9px;color:#a9b9cf}\n  .aq .lim .ln{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n  .aq .bar{height:4px;border-radius:99px;background:#ffffff12;overflow:hidden}\n  .aq .bar i{display:block;height:100%;width:var(--v);border-radius:99px;background:var(--ac)}\n  .aq .lim b{text-align:right;color:#dce6f4;font-size:9px}\n  .aq .lim.bad .bar i{background:#ef4444}.aq .lim.warn .bar i{background:#f59e0b}\n  .aq .msg{display:flex;align-items:center;gap:8px;min-height:50px;padding:5px 8px;border-radius:10px;border:1px solid #ffffff12;background:#ffffff08}\n  .aq .msg>span{flex:0 0 auto;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font-weight:800;font-size:12px}\n  .aq .msg div{min-width:0;display:flex;flex-direction:column}\n  .aq .msg b{font-size:11px}.aq .msg small{font-size:9px;color:#9aabc2;overflow-wrap:anywhere}\n  .aq .msg.ok>span{background:#34d39922;color:#34d399;border:1px solid #34d39955}\n  .aq .msg.err>span{background:#fb718522;color:#fb7185;border:1px solid #fb718555}\n  .aq .msg.na>span{background:#94a3b822;color:#94a3b8;border:1px solid #94a3b855}\n  .aq .tk{display:flex;align-items:center;gap:5px;margin-top:3px;padding:2px 5px;border-radius:7px;border:1px solid color-mix(in srgb,var(--ac) 25%,#ffffff12);background:color-mix(in srgb,var(--ac) 8%,#ffffff05);white-space:nowrap;overflow:hidden}\n  .aq .tk.muted{opacity:.62}\n  .aq .tk>b{color:var(--ac);font-size:8px;letter-spacing:.06em;white-space:nowrap}\n  .aq .tk span{font-size:8px;color:#93a4bb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n  .aq .tk i{font-style:normal;font-weight:800;font-size:9px;color:#e8eef8;margin-right:2px}\n  .aq .empty{grid-column:1/-1;padding:28px 10px;text-align:center;color:#93a4bb;font-size:11px}\n</style>\n<div class=\"aq\">\n  <div class=\"hd\">\n    <div class=\"brand\"><b>AI QUOTAS</b><span>PC · USB/localhost</span></div>\n    <div class=\"live\" id=\"aqLive\"><i></i><b>conectando…</b></div>\n  </div>\n  <div class=\"grid\" id=\"aqGrid\"></div>\n</div>\n<script>\n(function(){\n  var grid=document.getElementById('aqGrid'),live=document.getElementById('aqLive');\n  var ACC={claude:'#d97757',codex:'#e5e7eb',antigravity:'#38bdf8',opencode:'#a78bfa',grok:'#f8fafc',openclaude:'#f9a8d4',cursor:'#67e8f9'};\n  var GL={claude:'✳',codex:'◎',antigravity:'✦',opencode:'◈',grok:'✶',openclaude:'⧉',cursor:'◆'};\n  var qData=null,wData=null;\n  function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]})}\n  function dur(ms){ms=Math.max(0,Number(ms)||0);var m=Math.floor(ms/60000);if(m<60)return m+' min';var h=Math.floor(m/60);if(h<24)return h+' h '+(m%60)+' min';return Math.floor(h/24)+' d '+(h%24)+' h'}\n  function ago(ts){return ts?dur(Date.now()-ts)+' atrás':'—'}\n  function fmt(n){n=Number(n)||0;return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'k':String(n)}\n  function ring(p,ac){p=Math.max(0,Math.min(100,Number(p)||0));var r=26,c=2*Math.PI*r,o=c*(1-p/100);\n    return '<div class=\"ring\" style=\"--ac:'+ac+'\"><svg viewBox=\"0 0 64 64\"><circle class=\"bg\" cx=\"32\" cy=\"32\" r=\"26\"></circle><circle class=\"fg\" cx=\"32\" cy=\"32\" r=\"26\" stroke-dasharray=\"'+c.toFixed(1)+'\" stroke-dashoffset=\"'+o.toFixed(1)+'\"></circle></svg><b>'+Math.round(p)+'<small>%</small></b></div>'}\n  function lim(l,ac){var p=Number(l.percent)||0,sev=(l.severity==='critical'||p>=95)?' bad':(l.severity==='warning'||p>=80)?' warn':'';\n    return '<div class=\"lim'+sev+'\" style=\"--ac:'+ac+'\"><span class=\"ln\">'+esc(l.label)+'</span><div class=\"bar\"><i style=\"width:'+Math.max(0,Math.min(100,p))+'%\"></i></div><b>'+Math.round(p)+'%</b></div>'}\n  function sessionTokens(){\n    var m={},ss=(wData&&wData.sessions)||[];\n    ss.forEach(function(s){\n      var k=String(s.tool||'').toLowerCase();\n      if(!k)return;\n      if(!m[k])m[k]={sessions:0,total:0,input:0,output:0,cached:0,reasoning:0};\n      var x=m[k];x.sessions++;\n      x.total+=Number(s.totalTokens)||0;x.input+=Number(s.inputTokens)||0;\n      x.output+=Number(s.outputTokens)||0;x.cached+=Number(s.cachedInputTokens)||0;\n      x.reasoning+=Number(s.reasoningTokens)||0;\n    });\n    return m;\n  }\n  function tokenStrip(p,s){\n    if(p.codex&&p.codex.totalTokens){var c=p.codex;\n      return '<div class=\"tk\"><b>TOKENS</b><span><i>'+fmt(c.totalTokens)+'</i>total</span><span><i>'+fmt(c.totalCached)+'</i>cache</span></div>';\n    }\n    if(s&&s.total){\n      return '<div class=\"tk\"><b>TOKENS</b><span><i>'+fmt(s.total)+'</i>total·'+s.sessions+'s</span><span><i>'+fmt(s.cached)+'</i>cache</span></div>';\n    }\n    return '<div class=\"tk muted\"><b>TOKENS</b><span>sem contagem disponível</span></div>';\n  }\n  function card(p,s){\n    var ac=ACC[p.id]||'#a78bfa',gl=GL[p.id]||'◆',ls=p.limits||[],h='';\n    h+='<div class=\"card\" style=\"--ac:'+ac+'\"><div class=\"top\"><span class=\"logo\">'+gl+'</span><span class=\"nm\"><b>'+esc(p.name||p.id)+'</b><small>'+esc(p.plan||p.id)+'</small></span><span class=\"up\">'+ago(p.updatedAt)+'</span></div>';\n    if(ls.length){\n      var p0=ls[0];\n      h+='<div class=\"mid\">'+ring(p0.percent,ac)+'<div class=\"mi\"><b>'+esc(p0.label)+'</b><small>'+(p0.resetsAt?'reseta em '+dur(p0.resetsAt-Date.now()):'sem reset')+'</small>'+(ls.length>1?'<span class=\"cnt\">+ '+(ls.length-1)+' janela(s)</span>':'')+'</div></div>';\n      if(ls.length>1)h+='<div class=\"lims\">'+ls.slice(1,4).map(function(l){return lim(l,ac)}).join('')+'</div>';\n    }else if(p.pending){\n      h+='<div class=\"msg na\"><span>•</span><div><b>Aguardando dados</b><small>'+esc(p.pending)+'</small></div></div>';\n    }else if(p.error){\n      h+='<div class=\"msg err\"><span>!</span><div><b>Sem dados</b><small>'+esc(p.error)+'</small></div></div>';\n    }else{\n      h+='<div class=\"msg ok\"><span>✓</span><div><b>Conectado</b><small>'+esc(p.extra||'Disponível')+'</small></div></div>';\n    }\n    h+=tokenStrip(p,s);\n    return h+'</div>';\n  }\n  function draw(){\n    var q=qData||{},ps=q.providers||[],sm=sessionTokens();\n    var all=ps.slice();\n    if(!all.some(function(p){return String(p.id).toLowerCase()==='openclaude'})){\n      all.push({id:'openclaude',name:'OpenClaude',plan:'CLI · auth',limits:[],pending:'Não reportado pelo agente',updatedAt:null});\n    }\n    var lim=all.filter(function(p){return (p.limits||[]).length}).length;\n    var err=all.filter(function(p){return !!p.error}).length;\n    live.className='live'+(err?' err':'');\n    live.innerHTML='<i></i><b>'+all.length+' provedores · '+lim+' com limite'+(err?' · '+err+' erro':'')+'</b>';\n    grid.innerHTML=all.map(function(p){return card(p,sm[String(p.id).toLowerCase()])}).join('');\n  }\n  window.phonebox.on('quotas',function(v){qData=v;draw()});\n  window.phonebox.on('work',function(v){wData=v;draw()});\n  setInterval(draw,30000);\n  qData=window.phonebox.data&&window.phonebox.data.quotas;\n  wData=window.phonebox.data&&window.phonebox.data.work;\n  draw();\n})();\n</script>\n",
+          "transparent": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "codexbar",
+    "title": "CodexBar",
+    "icon": "🧭",
+    "desc": "AI provider quotas, reset times and burn rates from CodexBar.",
+    "widgets": [
+      {
+        "type": "quotas",
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 6,
+        "options": {
+          "providers": [
+            "claude",
+            "codex",
+            "antigravity",
+            "grok",
+            "opencode",
+            "openclaude"
+          ],
+          "rotate": false,
+          "pageSize": 2,
+          "rotateInterval": 8
+        }
+      }
+    ]
+  },
+  {
+    "id": "work",
+    "title": "Sessions",
+    "icon": "🤖",
+    "desc": "AI coding sessions and GitHub.",
+    "widgets": [
+      {
+        "type": "sessions",
+        "x": 0,
+        "y": 0,
+        "w": 7,
+        "h": 6
+      },
+      {
+        "type": "github",
+        "x": 7,
+        "y": 0,
+        "w": 5,
+        "h": 6
+      }
+    ]
+  },
+  {
+    "id": "system",
+    "title": "System",
+    "icon": "📊",
+    "desc": "CPU, GPU, memory and network charts.",
+    "widgets": [
+      {
+        "type": "chart",
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 3,
+        "options": {
+          "metrics": [
+            "cpu"
+          ]
+        }
+      },
+      {
+        "type": "chart",
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 3,
+        "options": {
+          "metrics": [
+            "gpu"
+          ]
+        }
+      },
+      {
+        "type": "meters",
+        "x": 0,
+        "y": 3,
+        "w": 6,
+        "h": 3
+      },
+      {
+        "type": "chart",
+        "x": 6,
+        "y": 3,
+        "w": 6,
+        "h": 3,
+        "options": {
+          "metrics": [
+            "down",
+            "up"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "procs",
+    "title": "Processes",
+    "icon": "⚙️",
+    "desc": "Heaviest apps, end one instance or all.",
+    "widgets": [
+      {
+        "type": "processes",
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 6
+      }
+    ]
+  },
+  {
+    "id": "deck",
+    "title": "Shortcuts",
+    "icon": "🎛️",
+    "desc": "Stream Deckâ€“style keys.",
+    "widgets": [
+      {
+        "type": "shortcuts",
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 6,
+        "options": {
+          "columns": 4,
+          "ids": [
+            "terminal",
+            "explorer",
+            "vscode",
+            "browser",
+            "spotify",
+            "calc",
+            "settings",
+            "snip",
+            "taskmgr",
+            "mute",
+            "monitoroff",
+            "lock"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "music",
+    "title": "Music",
+    "icon": "🎵",
+    "desc": "Big now-playing card with clock and forecast.",
+    "widgets": [
+      {
+        "type": "media",
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 6
+      },
+      {
+        "type": "clock",
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 2,
+        "options": {
+          "status": false,
+          "weather": false
+        }
+      },
+      {
+        "type": "forecast",
+        "x": 8,
+        "y": 2,
+        "w": 4,
+        "h": 4,
+        "options": {
+          "mode": "daily"
+        }
+      }
+    ]
+  },
+  {
+    "id": "clock",
+    "title": "Clock",
+    "icon": "🕰️",
+    "desc": "Full-screen clock with world clocks.",
+    "widgets": [
+      {
+        "type": "clock",
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 4,
+        "options": {
+          "status": false,
+          "weather": true
+        }
+      },
+      {
+        "type": "worldclock",
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 2
+      }
+    ]
+  },
+  {
+    "id": "focus",
+    "title": "Focus",
+    "icon": "🍅",
+    "desc": "Pomodoro timer, note and clock.",
+    "widgets": [
+      {
+        "type": "pomodoro",
+        "x": 0,
+        "y": 0,
+        "w": 5,
+        "h": 6
+      },
+      {
+        "type": "note",
+        "x": 5,
+        "y": 0,
+        "w": 7,
+        "h": 4,
+        "options": {
+          "text": "Today:\nâ€¢ \nâ€¢ \nâ€¢ "
+        }
+      },
+      {
+        "type": "clock",
+        "x": 5,
+        "y": 4,
+        "w": 7,
+        "h": 2,
+        "options": {
+          "status": false,
+          "weather": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "world",
+    "title": "World",
+    "icon": "🌍",
+    "desc": "World clocks, forecast and calendar.",
+    "widgets": [
+      {
+        "type": "worldclock",
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 2
+      },
+      {
+        "type": "forecast",
+        "x": 0,
+        "y": 2,
+        "w": 8,
+        "h": 4,
+        "options": {
+          "mode": "hourly"
+        }
+      },
+      {
+        "type": "calendar",
+        "x": 8,
+        "y": 2,
+        "w": 4,
+        "h": 4
+      }
+    ]
+  },
+  {
+    "id": "dashboard",
+    "title": "Dashboard",
+    "icon": "🧭",
+    "desc": "Gauges, clock, media and a few keys.",
+    "widgets": [
+      {
+        "type": "clock",
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 3,
+        "options": {
+          "status": false,
+          "weather": true
+        }
+      },
+      {
+        "type": "gauge",
+        "x": 4,
+        "y": 0,
+        "w": 2,
+        "h": 3,
+        "options": {
+          "metric": "cpu"
+        }
+      },
+      {
+        "type": "gauge",
+        "x": 6,
+        "y": 0,
+        "w": 2,
+        "h": 3,
+        "options": {
+          "metric": "gpu"
+        }
+      },
+      {
+        "type": "gauge",
+        "x": 8,
+        "y": 0,
+        "w": 2,
+        "h": 3,
+        "options": {
+          "metric": "ram"
+        }
+      },
+      {
+        "type": "gauge",
+        "x": 10,
+        "y": 0,
+        "w": 2,
+        "h": 3,
+        "options": {
+          "metric": "gputemp"
+        }
+      },
+      {
+        "type": "media",
+        "x": 0,
+        "y": 3,
+        "w": 6,
+        "h": 3
+      },
+      {
+        "type": "shortcuts",
+        "x": 6,
+        "y": 3,
+        "w": 6,
+        "h": 3,
+        "options": {
+          "columns": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "devops",
+    "title": "DevOps",
+    "icon": "🛠️",
+    "desc": "Command widgets, sessions and GitHub.",
+    "widgets": [
+      {
+        "type": "command",
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 2,
+        "options": {
+          "title": "Docker containers",
+          "command": "(docker ps -q 2>$null | Measure-Object).Count",
+          "interval": 30,
+          "commandUnix": "docker ps -q 2>/dev/null | wc -l | tr -d ' '"
+        }
+      },
+      {
+        "type": "command",
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 2,
+        "options": {
+          "title": "Free disk space",
+          "command": "'{0:N0} GB' -f ((Get-PSDrive C).Free / 1GB)",
+          "interval": 120,
+          "commandUnix": "df -h / | awk 'NR==2{print $4}'"
+        }
+      },
+      {
+        "type": "gauge",
+        "x": 8,
+        "y": 0,
+        "w": 2,
+        "h": 2,
+        "options": {
+          "metric": "cpu"
+        }
+      },
+      {
+        "type": "gauge",
+        "x": 10,
+        "y": 0,
+        "w": 2,
+        "h": 2,
+        "options": {
+          "metric": "ram"
+        }
+      },
+      {
+        "type": "sessions",
+        "x": 0,
+        "y": 2,
+        "w": 7,
+        "h": 4
+      },
+      {
+        "type": "github",
+        "x": 7,
+        "y": 2,
+        "w": 5,
+        "h": 4
+      }
+    ]
+  },
+  {
+    "id": "feeds",
+    "title": "Feeds",
+    "icon": "📡",
+    "desc": "Values and notifications pushed in through the webhook API.",
+    "widgets": [
+      {
+        "type": "push",
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 2,
+        "options": {
+          "key": "temperature",
+          "title": "Room",
+          "unit": "Â°C"
+        }
+      },
+      {
+        "type": "push",
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 2,
+        "options": {
+          "key": "build",
+          "title": "Build"
+        }
+      },
+      {
+        "type": "push",
+        "x": 6,
+        "y": 0,
+        "w": 3,
+        "h": 2,
+        "options": {
+          "key": "deploy",
+          "title": "Deploy"
+        }
+      },
+      {
+        "type": "push",
+        "x": 9,
+        "y": 0,
+        "w": 3,
+        "h": 2,
+        "options": {
+          "key": "progress",
+          "title": "Progress",
+          "style": "gauge",
+          "unit": "%"
+        }
+      },
+      {
+        "type": "push",
+        "x": 0,
+        "y": 2,
+        "w": 6,
+        "h": 4,
+        "options": {
+          "key": "todo",
+          "title": "To do",
+          "style": "list"
+        }
+      },
+      {
+        "type": "inbox",
+        "x": 6,
+        "y": 2,
+        "w": 6,
+        "h": 4
+      }
+    ]
+  },
+  {
+    "id": "ambient",
+    "title": "Ambient",
+    "icon": "🌅",
+    "desc": "Analog clock, sun & moon, air quality, a quote and the week's weather.",
+    "widgets": [
+      {
+        "type": "analog",
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 6,
+        "options": {
+          "numbers": true
+        }
+      },
+      {
+        "type": "sun",
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      {
+        "type": "air",
+        "x": 4,
+        "y": 3,
+        "w": 4,
+        "h": 3
+      },
+      {
+        "type": "quote",
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      {
+        "type": "forecast",
+        "x": 8,
+        "y": 3,
+        "w": 4,
+        "h": 3,
+        "options": {
+          "mode": "daily"
+        }
+      }
+    ]
+  },
+  {
+    "id": "markets",
+    "title": "Markets",
+    "icon": "💱",
+    "desc": "Exchange rates, crypto prices and Hacker News.",
+    "widgets": [
+      {
+        "type": "exchange",
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 3
+      },
+      {
+        "type": "crypto",
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 3
+      },
+      {
+        "type": "hackernews",
+        "x": 0,
+        "y": 3,
+        "w": 12,
+        "h": 3
+      }
+    ]
+  },
+  {
+    "id": "daily",
+    "title": "Daily",
+    "icon": "✅",
+    "desc": "Checklist, time progress, a quick timer, a stopwatch and a counter.",
+    "widgets": [
+      {
+        "type": "checklist",
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 6
+      },
+      {
+        "type": "progress",
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      {
+        "type": "timer",
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      {
+        "type": "counter",
+        "x": 4,
+        "y": 3,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "type": "stopwatch",
+        "x": 7,
+        "y": 3,
+        "w": 5,
+        "h": 3
+      }
+    ]
+  },
+  {
+    "id": "status",
+    "title": "Status",
+    "icon": "🎯",
+    "desc": "Quota rings, phone battery, top processes, volume and sessions.",
+    "widgets": [
+      {
+        "type": "quotaring",
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 3,
+        "options": {
+          "provider": "claude",
+          "limit": "0"
+        }
+      },
+      {
+        "type": "quotaring",
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 3,
+        "options": {
+          "provider": "claude",
+          "limit": "1"
+        }
+      },
+      {
+        "type": "quotaring",
+        "x": 6,
+        "y": 0,
+        "w": 3,
+        "h": 3,
+        "options": {
+          "provider": "codex",
+          "limit": "0"
+        }
+      },
+      {
+        "type": "battery",
+        "x": 9,
+        "y": 0,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "type": "topprocs",
+        "x": 0,
+        "y": 3,
+        "w": 5,
+        "h": 3
+      },
+      {
+        "type": "volume",
+        "x": 5,
+        "y": 3,
+        "w": 2,
+        "h": 3
+      },
+      {
+        "type": "sessions",
+        "x": 7,
+        "y": 3,
+        "w": 5,
+        "h": 3
+      }
+    ]
+  },
+  {
+    "id": "calm",
+    "title": "Calm",
+    "icon": "🫁",
+    "desc": "Breathing exercise, a clock face and a quote.",
+    "widgets": [
+      {
+        "type": "breathe",
+        "x": 0,
+        "y": 0,
+        "w": 7,
+        "h": 6
+      },
+      {
+        "type": "analog",
+        "x": 7,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      {
+        "type": "quote",
+        "x": 7,
+        "y": 4,
+        "w": 5,
+        "h": 2
+      }
+    ]
+  },
+  {
+    "id": "nightstand",
+    "title": "Nightstand",
+    "icon": "🛏️",
+    "desc": "The time in words, the moon, tomorrow's weather and the phone's battery.",
+    "widgets": [
+      {
+        "type": "wordclock",
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 4
+      },
+      {
+        "type": "moon",
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 2
+      },
+      {
+        "type": "chargecare",
+        "x": 8,
+        "y": 2,
+        "w": 4,
+        "h": 2
+      },
+      {
+        "type": "forecast",
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 2
+      }
+    ]
+  },
+  {
+    "id": "planner",
+    "title": "Planner",
+    "icon": "🗓️",
+    "desc": "Next event, this month, the agenda and a daily checklist.",
+    "widgets": [
+      {
+        "type": "nextup",
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      {
+        "type": "calendar",
+        "x": 0,
+        "y": 3,
+        "w": 4,
+        "h": 3
+      },
+      {
+        "type": "agenda",
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 6
+      },
+      {
+        "type": "checklist",
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 6,
+        "options": {
+          "title": "Today",
+          "daily": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "automation",
+    "title": "Automation",
+    "icon": "⚡",
+    "desc": "Your rules and what they push: on-air sign, webhook values and the notification inbox.",
+    "widgets": [
+      {
+        "type": "rules",
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 6
+      },
+      {
+        "type": "onair",
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 2
+      },
+      {
+        "type": "push",
+        "x": 4,
+        "y": 2,
+        "w": 2,
+        "h": 2,
+        "options": {
+          "key": "temperature",
+          "title": "Temperature",
+          "unit": "Â°C"
+        }
+      },
+      {
+        "type": "push",
+        "x": 6,
+        "y": 2,
+        "w": 2,
+        "h": 2,
+        "options": {
+          "key": "build",
+          "title": "Build"
+        }
+      },
+      {
+        "type": "batteries",
+        "x": 4,
+        "y": 4,
+        "w": 4,
+        "h": 2
+      },
+      {
+        "type": "inbox",
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 6
+      }
+    ]
+  },
+  {
+    "id": "weekend",
+    "title": "Weekend",
+    "icon": "🏖️",
+    "desc": "Weather for the days ahead, music, the moon, the time around the world and a quote.",
+    "widgets": [
+      {
+        "type": "forecast",
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 3
+      },
+      {
+        "type": "media",
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 3
+      },
+      {
+        "type": "moon",
+        "x": 0,
+        "y": 3,
+        "w": 4,
+        "h": 3
+      },
+      {
+        "type": "analog",
+        "x": 4,
+        "y": 3,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "type": "quote",
+        "x": 7,
+        "y": 3,
+        "w": 5,
+        "h": 3
+      }
+    ]
+  },
+  {
+    "id": "focuswork",
+    "title": "Deep work",
+    "icon": "🎧",
+    "desc": "A focus timer, what is next on the calendar, the AI sessions and your quota.",
+    "widgets": [
+      {
+        "type": "pomodoro",
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      {
+        "type": "nextup",
+        "x": 0,
+        "y": 4,
+        "w": 4,
+        "h": 2
+      },
+      {
+        "type": "sessions",
+        "x": 4,
+        "y": 0,
+        "w": 5,
+        "h": 6
+      },
+      {
+        "type": "quotaring",
+        "x": 9,
+        "y": 0,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "type": "rules",
+        "x": 9,
+        "y": 3,
+        "w": 3,
+        "h": 3
+      }
+    ]
+  },
+  {
+    "id": "audio-deck",
+    "title": "Audio deck",
+    "icon": "🎛️",
+    "desc": "Audio deck with configurable controls.",
+    "widgets": [
+      {
+        "type": "audio-mixer",
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 6
+      },
+      {
+        "type": "microphone",
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 3
+      },
+      {
+        "type": "media-remote",
+        "x": 6,
+        "y": 3,
+        "w": 6,
+        "h": 3
+      }
+    ]
+  },
+  {
+    "id": "stream-deck",
+    "title": "Streaming deck",
+    "icon": "🎛️",
+    "desc": "Streaming deck with configurable controls.",
+    "widgets": [
+      {
+        "type": "obs-scenes",
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 6
+      },
+      {
+        "type": "obs-mixer",
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 3
+      },
+      {
+        "type": "obs-recording",
+        "x": 6,
+        "y": 3,
+        "w": 6,
+        "h": 3
+      }
+    ]
+  },
+  {
+    "id": "meeting-deck",
+    "title": "Meeting deck",
+    "icon": "🎛️",
+    "desc": "Meeting deck with configurable controls.",
+    "widgets": [
+      {
+        "type": "meeting-controls",
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 6
+      },
+      {
+        "type": "meeting-status",
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 3
+      },
+      {
+        "type": "meeting-timer",
+        "x": 6,
+        "y": 3,
+        "w": 6,
+        "h": 3
+      }
+    ]
+  },
+  {
+    "id": "development-deck",
+    "title": "Development deck",
+    "icon": "🎛️",
+    "desc": "Development deck with configurable controls.",
+    "widgets": [
+      {
+        "type": "task-runner",
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 6
+      },
+      {
+        "type": "dev-servers",
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 3
+      },
+      {
+        "type": "docker",
+        "x": 6,
+        "y": 3,
+        "w": 6,
+        "h": 3
+      }
+    ]
+  },
+  {
+    "id": "music-deck",
+    "title": "Music deck",
+    "icon": "🎛️",
+    "desc": "Music deck with configurable controls.",
+    "widgets": [
+      {
+        "type": "media-remote",
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 6
+      },
+      {
+        "type": "media-queue",
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 3
+      },
+      {
+        "type": "soundboard",
+        "x": 6,
+        "y": 3,
+        "w": 6,
+        "h": 3
+      }
+    ]
+  },
+  {
+    "id": "system-deck",
+    "title": "Computer controls",
+    "icon": "🎛️",
+    "desc": "Computer controls with configurable controls.",
+    "widgets": [
+      {
+        "type": "app-dock",
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 6
+      },
+      {
+        "type": "brightness",
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 3
+      },
+      {
+        "type": "audio-profiles",
+        "x": 6,
+        "y": 3,
+        "w": 6,
+        "h": 3
+      }
+    ]
+  },
+  {
+    "id": "equipe",
+    "title": "Equipe",
+    "icon": "✳",
+    "desc": "Team approval dialog for the local PhoneBox service.",
+    "widgets": [
+      {
+        "type": "html",
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 6,
+        "options": {
+          "html": "<style>\n  .eq{display:flex;flex-direction:column;gap:5px;height:100%;overflow:auto;color:#e8eef7;font:12px/1.35 system-ui,-apple-system,\"Segoe UI\",sans-serif}\n  .eq .t{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#93a4bb;border-bottom:1px solid #26344a;padding-bottom:5px}\n  .eq .m{display:flex;gap:8px;align-items:flex-start;border:1px solid #2b3c52;border-radius:9px;padding:7px;background:#1b2736}\n  .eq .m.yes{background:#34d3990f;border-color:#34d39966}\n  .eq .m.no{background:#f871710f;border-color:#f8717166}\n  .eq img{width:44px;height:44px;flex:0 0 auto;border-radius:50%;object-fit:cover;border:1px solid #3b4c63;background:#223}\n  .eq .b{flex:1;min-width:0}\n  .eq .b b{display:block;color:#5eead4;font-size:11px}\n  .eq .b small{display:block;color:#93a4bb;font-size:10px}\n  .eq .k{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}\n  .eq .k i{font-style:normal;font-size:9px;color:#9fd8cf;background:#5eead414;border:1px solid #5eead433;border-radius:999px;padding:1px 5px}\n  .eq .a{display:flex;gap:4px;margin-top:5px}\n  .eq button{font:700 10px/1.2 system-ui,sans-serif;padding:4px 7px;border-radius:6px;cursor:pointer;border:1px solid #5a7699;background:#2c4059;color:#e8f1fc}.eq button:hover{filter:brightness(1.2)}\n  .eq button.y{border-color:#34d39977;background:#34d39925;color:#34d399}\n  .eq button.n{border-color:#f8717177;background:#f8717125;color:#f87171}\n  .eq .v{margin-top:3px;padding:7px 9px;border-radius:9px;text-align:center;font-weight:700;font-size:11px;background:#0f1620;border:1px solid #26344a;color:#93a4bb}\n  .eq .v.ok{background:#34d39918;border-color:#34d39966;color:#34d399}\n  .eq .v.bad{background:#f8717118;border-color:#f8717166;color:#f87171}\n  .eq .vf{width:18px;height:18px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 2px 0 5px;border:1px solid #5a7699;background:#223}\n  .eq .v .sim{color:#34d399;margin-right:1px}\n  .eq .v .nao{color:#f87171;margin-right:1px}\n</style>\n<div class=\"eq\">\n  <div class=\"t\">Aprovacao · PhoneBox 0.9.30 · USB/local</div>\n  <div id=\"eq-team\"></div>\n  <div class=\"v\" id=\"eq-tally\">0/10 autorizações</div>\n</div>\n<script>\n(function(){\n  var base='/agent/api/shortcuts/icon?upload=true&id=';\n  var a=[\n    ['eq-01-humberto','Humberto Ribeiro','Coordenacao',['Pauta','Decisao','Ata']],\n    ['eq-02-carla','Carla Souza','Seguranca',['Segredos','Logs','Auth']],\n    ['eq-03-lucas','Lucas Ferreira','Backend / .NET',['Build','Endpoint','Parsing']],\n    ['eq-04-amanda','Amanda Lima','QA',['Testes','Regressao']],\n    ['eq-05-jose','Jose Santos','DevOps',['Publish','Backup','Rollback']],\n    ['eq-06-juliana','Juliana Alves','Produto',['Escopo','Valor']],\n    ['eq-07-roberto','Roberto Silva','Infra / Rede',['Localhost','ADB','Firewall']],\n    ['eq-08-fernanda','Fernanda Costa','UX',['Visual','Acessibilidade']],\n    ['eq-09-thiago','Thiago Oliveira','Operacoes',['Validacao','Monitoramento']],\n    ['eq-10-patricia','Patricia Mendes','TI / Compliance',['Registro','Politica','TI']]\n  ];\n  var d=Array(10).fill(null), box=document.getElementById('eq-team'), tally=document.getElementById('eq-tally');\n  function chips(sim,nao){\n    var s='';\n    sim.forEach(function(id){s+='<span class=\"sim\">✓</span><img class=\"vf\" src=\"'+base+id+'\" alt=\"\">';});\n    nao.forEach(function(id){s+='<span class=\"nao\">✕</span><img class=\"vf\" src=\"'+base+id+'\" alt=\"\">';});\n    return s;\n  }\n  function draw(){\n    box.innerHTML='';\n    a.forEach(function(x,i){\n      var row=document.createElement('div');\n      row.className='m'+(d[i]===true?' yes':d[i]===false?' no':'');\n      var img=document.createElement('img'); img.src=base+x[0]; img.alt=x[1];\n      var b=document.createElement('div'); b.className='b';\n      var n=document.createElement('b'); n.textContent=x[1];\n      var r=document.createElement('small'); r.textContent=x[2];\n      var k=document.createElement('div'); k.className='k';\n      x[3].forEach(function(s){var e=document.createElement('i');e.textContent=s;k.appendChild(e);});\n      var acts=document.createElement('div'); acts.className='a';\n      var y=document.createElement('button'); y.textContent='✓ Autorizar'; y.className=d[i]===true?'y':'';\n      y.setAttribute('aria-label','Autorizar '+x[1]); y.onclick=function(){d[i]=true;draw();};\n      var no=document.createElement('button'); no.textContent='✕ Rejeitar'; no.className=d[i]===false?'n':'';\n      no.setAttribute('aria-label','Rejeitar '+x[1]); no.onclick=function(){d[i]=false;draw();};\n      acts.append(y,no); b.append(n,r,k,acts); row.append(img,b); box.appendChild(row);\n    });\n    var yes=d.filter(function(v){return v===true;}).length;\n    var no=d.filter(function(v){return v===false;}).length;\n    var simIds=[],naoIds=[];\n    d.forEach(function(v,i){if(v===true)simIds.push(a[i][0]);if(v===false)naoIds.push(a[i][0]);});\n    var txt=yes+'/10 autorizações'+(no?' · '+no+' rejeição(ões)':yes===10?' · APROVADO':'');\n    tally.innerHTML=chips(simIds,naoIds)+txt;\n    tally.className='v'+(no?' bad':yes===10?' ok':'');\n  }\n  draw();\n})();\n</script>\n",
+          "transparent": false
+        }
+      }
+    ]
+  }
 ]

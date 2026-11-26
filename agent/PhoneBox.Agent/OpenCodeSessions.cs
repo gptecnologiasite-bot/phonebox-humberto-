@@ -85,7 +85,7 @@ internal static class OpenCodeSessions
     /// a scan asks OpenCodeServices for the WSL services (whose running-check is fresh) and reads the native
     /// service.json; between scans the parsed list is reused, so the shares are not touched and the loop's own
     /// reads stay plain HTTP to the services, which never wakes a stopped distro.</summary>
-    private static List<OpenCodeApprovals.ServiceInfo> Services(bool wslEnabled = false)
+    internal static List<OpenCodeApprovals.ServiceInfo> Services(bool wslEnabled = false)
     {
         lock (ServicesLock)
         {
@@ -109,6 +109,27 @@ internal static class OpenCodeSessions
     private static long _nextServiceScan = -ServiceScanMs; // the first scan goes out at once
     private static List<OpenCodeApprovals.ServiceInfo> _cachedServices = [];
     private static bool _cachedWithWsl;
+
+    /// <summary>Default file for the opt-in "save OpenCode sessions on this PC" setting.</summary>
+    internal static string SessionsPath => Path.Combine(AppPaths.LocalDir, "opencode-sessions.json");
+    private static string? _lastSaved;
+
+    /// <summary>
+    /// Persists the session metadata already published to the phone (no prompts, replies or tool arguments). Writes
+    /// are atomic and skipped while nothing changed, so the two-second monitor loop does not churn the disk.
+    /// </summary>
+    internal static void Save(IReadOnlyList<AgentSession> sessions, string? path = null)
+    {
+        var target = path ?? SessionsPath;
+        var payload = JsonSerializer.Serialize(sessions, ConfigStore.WriteOpts);
+        if (payload == _lastSaved && File.Exists(target)) return;
+        var dir = Path.GetDirectoryName(target);
+        if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+        var tmp = target + ".tmp";
+        AppPaths.WriteAllTextPrivate(tmp, payload);
+        File.Move(tmp, target, overwrite: true);
+        _lastSaved = payload;
+    }
 
     internal static async Task<List<AgentSession>> ReadServiceAsync(HttpClient http,
         OpenCodeApprovals.ServiceInfo service, long cutoff, CancellationToken ct, long? nowMs = null, bool titles = false)

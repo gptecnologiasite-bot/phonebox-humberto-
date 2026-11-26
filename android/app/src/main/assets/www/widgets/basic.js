@@ -469,7 +469,7 @@ W.quotas = {
     const getProviders = () => {
       if (Array.isArray(o.providers)) return o.providers;
       if (Array.isArray(cfg.codexBar?.providers)) return cfg.codexBar.providers;
-      return ['claude', 'codex', 'antigravity', 'grok'];
+      return ['claude', 'codex', 'antigravity', 'grok', 'opencode', 'openclaude'];
     };
 
     const isOverviewEnabled = () => o.showOverview === true;
@@ -552,7 +552,8 @@ W.quotas = {
           continue;
         }
         const st = Q_STYLE[p.id.split('@')[0]] || { color: '#94a3b8', logo: '●' };
-        const card = h('div', 'q-card' + (p.limits.length >= 4 ? ' q-card-compact' : ''));
+        const presence = !p.limits.length && !p.error && !!p.extra;
+        const card = h('div', 'q-card' + (p.limits.length >= 4 ? ' q-card-compact' : '') + (presence ? ' q-card-presence' : ''));
         card.style.setProperty('--q', st.color);
         card.style.flex = needsPaging && ps === 2 ? '1 1 0' : String(Math.max(1, p.limits.length) + 0.3);
         card.appendChild(h('div', 'q-head', h('span', 'q-logo', st.logo), h('span', 'q-name', p.name), h('span', 'q-plan', p.plan),
@@ -572,10 +573,16 @@ W.quotas = {
           const pctEl = h('div', 'q-pct', String(Math.round(l.percent)), h('small', null, '%'));
           if (compact) pctEl.style.fontSize = 'calc(22px * var(--widget-font-scale, 1))';
           dial.appendChild(pctEl);
-          rings.appendChild(h('div', 'q-ring', dial, h('div', 'q-label', quotaText(l.label)), p.id === 'codex' ? h('div', 'q-left', tpv('{n}% left', { n: Math.max(0, Math.round(100 - l.percent)) })) : null, h('div', 'q-reset', fmtReset(l.resetsAt)),
+          rings.appendChild(h('div', 'q-ring', dial, h('div', 'q-label', quotaText(l.label)),
+            Number.isFinite(l.percent) ? h('div', 'q-left', tpv('{n}% left', { n: Math.max(0, Math.round(100 - l.percent)) })) : null,
+            h('div', 'q-reset', fmtReset(l.resetsAt)),
             pace ? h('div', 'q-pace ' + pace.cls, pace.text) : null));
         }
-        if (!p.limits.length) rings.appendChild(h('div', 'q-reset', tp('No data')));
+        if (presence) {
+          rings.appendChild(h('div', 'q-presence',
+            h('span', 'q-presence-mark', '✓'),
+            h('span', 'q-presence-text', quotaText(p.extra) || tp('Connected'))));
+        } else if (!p.limits.length) rings.appendChild(h('div', 'q-reset', tp('No data')));
         card.append(rings);
         if (p.id === 'codex' && p.codex) {
           const c = p.codex;

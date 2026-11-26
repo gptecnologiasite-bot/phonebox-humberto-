@@ -993,7 +993,15 @@ export const mediaHtml = () => `
     <span data-i18n="panel.offlineHelp">${t('panel.offlineHelp')}</span></div>`;
 
 // ---------------------------------------------------------------- quotas
-export const Q_STYLE = { antigravity: { color: '#38bdf8', logo: '✦' }, claude: { color: '#d97757', logo: '✳' }, codex: { color: '#e5e7eb', logo: '◎' }, cursor: { color: '#67e8f9', logo: '◆' }, grok: { color: '#f8fafc', logo: '✶' } };
+export const Q_STYLE = {
+  antigravity: { color: '#38bdf8', logo: '✦' },
+  claude: { color: '#d97757', logo: '✳' },
+  codex: { color: '#e5e7eb', logo: '◎' },
+  cursor: { color: '#67e8f9', logo: '◆' },
+  grok: { color: '#f8fafc', logo: '✶' },
+  opencode: { color: '#a78bfa', logo: '◈' },
+  openclaude: { color: '#f9a8d4', logo: '⧉' },
+};
 
 export function fmtReset(ts) {
   if (!ts) return '';
@@ -1336,6 +1344,11 @@ export function renderApproval() {
   // the card wears the agent's own glyph: OpenCode's diamond (as on the sessions widget), Codex's circle, Claude's asterisk
   $('apLogo').textContent = sourceKind === 'opencode' ? '◈' : sourceKind === 'codex' ? '◎' : sourceKind === 'claude' ? '✳' : '◆';
   $('apLogo').className = `ap-logo ${sourceKind}`;
+  // and the agent's own photo, served by the same icon proxy the Team widget uses (relative URL works on the phone and the PC preview)
+  const agentIcon = sourceKind === 'claude' ? 'eq-02-carla' : sourceKind === 'codex' ? 'eq-03-lucas' : 'eq-01-humberto';
+  const photoSrc = `/agent/api/shortcuts/icon?upload=true&id=${agentIcon}`;
+  const photo = $('apPhoto');
+  if (photo && photo.getAttribute('src') !== photoSrc) photo.src = photoSrc;
   $('apSource').textContent = source;
   $('apProject').textContent = a.project || a.session || '';
   // a long path keeps its end, which tells projects apart; the whole path is in the title

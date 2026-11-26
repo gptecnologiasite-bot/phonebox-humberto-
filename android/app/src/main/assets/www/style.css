@@ -543,6 +543,11 @@ body.offline .offline-msg { display: flex; }
   border: 1px solid var(--line); border-radius: 18px;
   background: radial-gradient(90% 70% at 50% 0%, color-mix(in srgb, var(--q) 13%, transparent), transparent 70%), var(--card);
 }
+.q-card::before {
+  content: ''; position: absolute; inset: 0 0 auto; height: 2px; opacity: .75; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--q), transparent);
+}
+.q-card-presence { border-color: color-mix(in srgb, var(--q) 38%, var(--line)); }
 .q-head { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
 .q-logo { font-size: 17px; color: var(--q); line-height: 1; align-self: center; }
 .q-name { font-size: 15px; font-weight: 700; }
@@ -556,7 +561,22 @@ body.offline .offline-msg { display: flex; }
 .q-pct { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; font-size: min(10cqh, 28px); font-weight: 500; letter-spacing: -0.02em; }
 .q-pct small { font-size: .45em; color: var(--muted); margin-left: 1px; }
 .q-label { font-size: 12px; font-weight: 600; margin-top: 5px; text-align: center; white-space: nowrap; }
-.q-left { font-size: 11px; font-weight: 650; color: #86efac; text-align: center; }
+.q-left {
+  display: inline-flex; align-items: center; margin-top: 4px; padding: 1px 7px;
+  font-size: 11px; font-weight: 650; color: #86efac; text-align: center;
+  background: rgba(134, 239, 172, .12); border: 1px solid rgba(134, 239, 172, .22); border-radius: 999px;
+}
+.q-presence {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--q) 22%, transparent); border-radius: 14px;
+  background: color-mix(in srgb, var(--q) 10%, transparent);
+}
+.q-presence-mark {
+  flex: 0 0 28px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--q); color: #052e2b; font-size: 15px; font-weight: 800;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--q) 45%, transparent);
+}
+.q-presence-text { font-size: 12px; line-height: 1.35; color: var(--text); }
 .q-reset { font-size: 11px; color: var(--muted); text-align: center; white-space: nowrap; }
 .q-pace { font-size: 11px; margin-top: 2px; text-align: center; white-space: nowrap; color: var(--muted); }
 .q-pace.fast { color: #fbbf24; }
@@ -1523,6 +1543,8 @@ html.beat-4 .w-onair.on .oa-sign { box-shadow: 0 0 34px rgba(239, 68, 68, .9); }
   box-shadow: 0 0 0 4px rgba(217, 119, 87, .12), 0 20px 60px rgba(0, 0, 0, .6);
 }
 .ap-head { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); }
+.ap-photo { width: 26px; height: 26px; flex: 0 0 auto; border-radius: 50%; object-fit: cover; border: 1px solid #5a7699; background: #223; }
+.ap-photo:not([src]) { display: none; }
 .ap-logo { color: #d97757; font-size: 16px; }
 .ap-logo.opencode { color: #a78bfa; }
 .ap-logo.codex { color: #67e8f9; }
@@ -1549,7 +1571,8 @@ html.beat-4 .w-onair.on .oa-sign { box-shadow: 0 0 34px rgba(239, 68, 68, .9); }
 .ap-btn.always { background: rgba(34, 197, 94, .13); color: #86efac; border: 1px solid rgba(34, 197, 94, .4); }
 .ap-btn.allow { background: #22c55e; color: #052e14; }
 .ap-btn:active { transform: scale(.96); }
-.ap-btn:disabled { opacity: .4; }
+.ap-btn:disabled { opacity: .7; }
+.ap-btn.always:disabled { opacity: .85; }
 /* OpenCode's third button (Allow always): the two greens and the deny share the row, so the countdown hides and
    the buttons give up their fixed width. */
 #approval.with-always .ap-time { display: none; }

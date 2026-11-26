@@ -198,15 +198,28 @@ public sealed partial class QuotaMonitor(ConfigStore config, ILogger<QuotaMonito
     private int _claudeFailures;          // consecutive failed requests, for the back-off
     private long _nextCodexBar;
     private long _nextAntigravity;
+    private volatile QuotaProvider? _opencode;
+    private volatile QuotaProvider? _openclaude;
+    private long _nextOpenCode;
+    private long _nextOpenClaude;
     private volatile IReadOnlyList<QuotaProvider> _external = [];
     private volatile QuotaOverview? _overview;
 
+    /// <summary>For tests: a fake `auth status --json` runner, instead of starting claude/openclaude.</summary>
+    internal Func<string, CancellationToken, Task<ToolProcess.Result?>>? CliAuthRunner { get; init; }
+
+    /// <summary>For tests: a fake OpenCode service discovery, instead of reading service.json on this PC.</summary>
+    internal Func<bool, IEnumerable<OpenCodeApprovals.ServiceInfo>>? FindOpenCodeServices { get; init; }
+
     /// <summary>Seeds quota state in unit tests without running background loops.</summary>
-    internal void SetStateForTest(QuotaProvider? claude = null, IReadOnlyList<QuotaProvider>? external = null, QuotaProvider? grok = null)
+    internal void SetStateForTest(QuotaProvider? claude = null, IReadOnlyList<QuotaProvider>? external = null,
+        QuotaProvider? grok = null, QuotaProvider? opencode = null, QuotaProvider? openclaude = null)
     {
         _claude = claude;
         if (external is not null) _external = external;
         if (grok is not null) _grok = grok;
+        if (opencode is not null) _opencode = opencode;
+        if (openclaude is not null) _openclaude = openclaude;
     }
 
     public IReadOnlyList<QuotaProvider> Snapshot() => Snapshot(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
@@ -223,20 +236,33 @@ public sealed partial class QuotaMonitor(ConfigStore config, ILogger<QuotaMonito
         return CodexBar.Select(local, external, now);
     }
 
+    /// <summary>
+    /// Like <see cref="GrokSelect"/>, but for tools whose CLI exposes a sign-in and no usage numbers: a presence card
+    /// (an Extra line, no limits) is a real reading and must not be pushed aside by a stale CodexBar answer.
+    /// </summary>
+    internal static QuotaProvider? PresenceSelect(QuotaProvider? local, QuotaProvider? external, long now)
+    {
+        var freshExternal = external is { Error: null, Limits.Count: > 0, UpdatedAt: { } updated } && now - updated <= CodexBar.FreshExternalMs;
+        if (!freshExternal && local is { Error: null, Limits.Count: 0, Extra: not null }) return local;
+        return CodexBar.Select(local, external, now);
+    }
+
     internal IReadOnlyList<QuotaProvider> Snapshot(long now)
     {
         var external = _external;
-        var core = new[] { "claude", "codex", "antigravity", "grok" }
+        var core = new[] { "claude", "codex", "antigravity", "grok", "opencode", "openclaude" }
             .Select(id => id switch
             {
                 "codex" => CodexSnapshot(now, external.FirstOrDefault(p => p.Id == id)),
                 "claude" => CodexBar.Select(_claude, external.FirstOrDefault(p => p.Id == id), now),
                 "grok" => GrokSelect(_grok, external.FirstOrDefault(p => p.Id == id), now),
+                "opencode" => PresenceSelect(_opencode, external.FirstOrDefault(p => p.Id == id), now),
+                "openclaude" => PresenceSelect(_openclaude, external.FirstOrDefault(p => p.Id == id), now),
                 _ => CodexBar.Select(_antigravity, external.FirstOrDefault(p => p.Id == id), now),
             })
             .OfType<QuotaProvider>();
         var extra = external
-            .Where(p => p.Id is not ("claude" or "codex" or "antigravity" or "grok"))
+            .Where(p => p.Id is not ("claude" or "codex" or "antigravity" or "grok" or "opencode" or "openclaude"))
             .Select(p => CodexBar.Select(null, p, now))
             .OfType<QuotaProvider>();
         return core.Concat(_extraClaudeView).Concat(extra).Select(p => Rolled(p, now)).ToList();
@@ -264,8 +290,15 @@ public sealed partial class QuotaMonitor(ConfigStore config, ILogger<QuotaMonito
     /// <summary>Returns the current cost overview evaluated at <paramref name="now"/>.</summary>
     internal QuotaOverview? Overview(long now) => CodexBar.SelectOverview(_overview, IsOverviewEnabled(), now);
 
+    /// <summary>A provider is polled only while an enabled page shows it. Unit tests without a config poll everything.</summary>
+    internal bool IsProviderEnabled(string id) => config is null || config.Get().ShowQuotaProvider(id);
+
     /// <summary>Grok is polled only while an enabled page shows Grok quotas. Unit tests without a config poll it.</summary>
-    internal bool IsGrokEnabled() => config is null || config.Get().ShowGrokQuota();
+    internal bool IsGrokEnabled() => IsProviderEnabled("grok");
+
+    internal bool IsOpenCodeEnabled() => IsProviderEnabled("opencode");
+
+    internal bool IsOpenClaudeEnabled() => IsProviderEnabled("openclaude");
 
     /// <summary>Returns true when live Codex CLI polling is opted in and an enabled page shows Codex quotas.</summary>
     internal bool IsCodexLiveEnabled() => config is null
@@ -420,6 +453,8 @@ public sealed partial class QuotaMonitor(ConfigStore config, ILogger<QuotaMonito
             {
                 wakes = Wake.Count;
                 _nextCodexBar = 0;
+                _nextOpenCode = 0;
+                _nextOpenClaude = 0;
             }
             if (Environment.TickCount64 >= _nextCodexBar)
             {
@@ -463,11 +498,45 @@ public sealed partial class QuotaMonitor(ConfigStore config, ILogger<QuotaMonito
             try { await GrokTickAsync(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), ct); }
             catch (OperationCanceledException) when (ct.IsCancellationRequested) { return; }
             catch (Exception ex) { log.LogWarning("grok quota: {Msg}", ex.Message); }
+            if (Environment.TickCount64 >= _nextOpenCode)
+            {
+                try { await RefreshOpenCodeOnceAsync(ct); }
+                catch (OperationCanceledException) when (ct.IsCancellationRequested) { return; }
+                catch (Exception ex) { log.LogDebug("opencode quota: {Msg}", ex.Message); }
+                _nextOpenCode = Environment.TickCount64 + 120_000;
+            }
+            if (Environment.TickCount64 >= _nextOpenClaude)
+            {
+                try { await RefreshOpenClaudeOnceAsync(ct); }
+                catch (OperationCanceledException) when (ct.IsCancellationRequested) { return; }
+                catch (Exception ex) { log.LogDebug("openclaude quota: {Msg}", ex.Message); }
+                _nextOpenClaude = Environment.TickCount64 + 120_000;
+            }
             // Zero when the CodexBar deadline has already passed (do not sleep another 30 s); otherwise min(30 s, remaining).
             var untilCodex = Math.Max(0L, _nextCodexBar - Environment.TickCount64);
             var wait = TimeSpan.FromMilliseconds(Math.Min(30_000L, untilCodex));
             await Wake.Delay(wait, ct, wake);
         }
+    }
+
+    /// <summary>Reads OpenCode's own local usage-limits endpoint; no subscription still yields a presence card.</summary>
+    internal async Task RefreshOpenCodeOnceAsync(CancellationToken ct)
+    {
+        if (!IsOpenCodeEnabled()) { _opencode = null; return; }
+        var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        var wsl = config?.Get().OpenCode.WatchWsl == true;
+        var services = FindOpenCodeServices?.Invoke(wsl) ?? OpenCodeSessions.Services(wsl);
+        _opencode = await OpenCodeQuota.ReadAsync(services, now, ct);
+    }
+
+    /// <summary>Reads the OpenClaude sign-in through its CLI. It exposes no quota numbers, so only presence is shown.</summary>
+    internal async Task RefreshOpenClaudeOnceAsync(CancellationToken ct)
+    {
+        if (!IsOpenClaudeEnabled()) { _openclaude = null; return; }
+        var presence = await CliAuthStatus.ReadAsync("openclaude", ct, CliAuthRunner);
+        if (presence is null) return; // keep the last good card on a transient CLI failure
+        _openclaude = new QuotaProvider("openclaude", "OpenClaude", presence.Plan, [], presence.Detail,
+            DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), null, Source: "openclaude-cli");
     }
 
     // ------------------------------------------------------------------ Claude
@@ -546,6 +615,8 @@ public sealed partial class QuotaMonitor(ConfigStore config, ILogger<QuotaMonito
             json = PickCredentials(json, readKeychain());
         if (string.IsNullOrEmpty(json))
         {
+            // Some Claude Code installs keep only the API key in their CLI sign-in, not in the credentials file.
+            if (await TryClaudeCliPresenceAsync(nowMs, ct)) return;
             // Claude Code is not set up here
             _claude = null;
             _claudeAwaitingToken = false;
@@ -561,6 +632,9 @@ public sealed partial class QuotaMonitor(ConfigStore config, ILogger<QuotaMonito
             if (creds.RootElement.ValueKind != JsonValueKind.Object
                 || !creds.RootElement.TryGetProperty("claudeAiOauth", out var o) || o.ValueKind != JsonValueKind.Object)
             {
+                // `{}` is what an API-key sign-in leaves here: the CLI still knows the account, but its usage API
+                // cannot be called. Show that sign-in instead of claiming Claude is not signed in.
+                if (await TryClaudeCliPresenceAsync(nowMs, ct)) return;
                 _claude = Keep("Claude", "Not signed in to Claude Code");
                 _claudeAwaitingToken = true;
                 return;
@@ -584,6 +658,7 @@ public sealed partial class QuotaMonitor(ConfigStore config, ILogger<QuotaMonito
         var print = token.Length == 0 ? "" : Fingerprint(token);
         // A plan without a token is what the Claude Desktop app leaves in the file: it keeps its own sign-in to itself,
         // so only a Claude Code command-line sign-in can be used here (#247)
+        if (token.Length == 0 && await TryClaudeCliPresenceAsync(nowMs, ct)) return;
         var wait = token.Length == 0 ? NoCliSignIn
             : expires > 0 && expires - nowMs < ClaudeTokenMarginMs ? "Token expired; it will refresh when Claude Code runs"
             : print == _claudeRefused && nowMs - _claudeRefusedAt is >= 0 and < ClaudeRefusedRetryMs ? RefusedMessage : null;
@@ -643,6 +718,23 @@ public sealed partial class QuotaMonitor(ConfigStore config, ILogger<QuotaMonito
         }
         _claudeNextAt = next;
         SaveClaudeSchedule(new ClaudeSchedule(next, _claudeFailures, error, refused, refusedAt));
+    }
+
+    /// <summary>
+    /// Claude Code may be signed in through the CLI's API key while its credentials file has no OAuth token (here it
+    /// holds only `{}`). The CLI answer is a presence card: it says the account is connected, but exposes no percentage.
+    /// Only the default credentials file is checked, so extra Claude folders and tests keep their own readers.
+    /// </summary>
+    private async Task<bool> TryClaudeCliPresenceAsync(long nowMs, CancellationToken ct)
+    {
+        if (CredentialsPath != DefaultCredentialsPath || !IsProviderEnabled("claude") || _claude is { Limits.Count: > 0 }) return false;
+        var presence = await CliAuthStatus.ReadAsync("claude", ct, CliAuthRunner);
+        if (presence is null) return false;
+        _claude = new QuotaProvider("claude", "Claude", presence.Plan, [], presence.Detail, nowMs, null,
+            Source: "claude-cli");
+        _claudeAwaitingToken = false;
+        _claudeNextAt = nowMs + ClaudeHealthyMs;
+        return true;
     }
 
     // ------------------------------------------------------------------ Extra Claude accounts

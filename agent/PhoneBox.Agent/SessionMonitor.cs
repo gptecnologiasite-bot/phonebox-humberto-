@@ -102,10 +102,16 @@ public sealed partial class SessionMonitor(ILogger<SessionMonitor> log, ConfigSt
             // the service is not read at all — not even the every-2-seconds GET.
             if (config?.Get().OpenCode.Sessions == true)
             {
+                var opencode = config!.Get().OpenCode;
                 try
                 {
-                    var opencode = config!.Get().OpenCode;
-                    list.AddRange(await OpenCodeSessions.ReadAsync(log, ct, wslEnabled: opencode.WatchWsl, titles: opencode.ShareSessionTitles));
+                    var open = await OpenCodeSessions.ReadAsync(log, ct, wslEnabled: opencode.WatchWsl, titles: opencode.ShareSessionTitles);
+                    list.AddRange(open);
+                    if (opencode.SaveSessions)
+                    {
+                        try { OpenCodeSessions.Save(open); }
+                        catch (Exception ex) { log.LogDebug("opencode sessions save: {Msg}", ex.Message); }
+                    }
                 }
                 catch (Exception ex) { log.LogDebug("opencode sessions: {Msg}", ex.Message); }
             }

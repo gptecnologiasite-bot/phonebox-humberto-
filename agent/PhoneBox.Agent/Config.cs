@@ -141,17 +141,19 @@ public sealed class AgentConfig
         .Any(w => w.Type is "codexbar" or "quotas" && w.Bool("showOverview") == true);
 
     /// <summary>
-    /// True when an enabled page (including enabled Smart Stack children) shows Grok quotas: a Quotas or CodexBar
-    /// widget, or a Clock with its status line, whose providers include Grok, or a Quota ring set to Grok.
+    /// True when an enabled page (including enabled Smart Stack children) shows this provider's quotas: a Quotas or
+    /// CodexBar widget, a Clock with its status line, whose providers include it, or a Quota ring set to it.
     /// </summary>
-    public bool ShowGrokQuota() => Widgets(enabledPagesOnly: true)
+    public bool ShowQuotaProvider(string id) => Widgets(enabledPagesOnly: true)
         .Any(w => w.Type switch
         {
-            "codexbar" or "quotas" => WidgetIncludesProvider(w, "grok"),
-            "clock" => w.Bool("status") != false && WidgetIncludesProvider(w, "grok"),
-            "quotaring" => w.Str("provider") == "grok",
+            "codexbar" or "quotas" => WidgetIncludesProvider(w, id),
+            "clock" => w.Bool("status") != false && WidgetIncludesProvider(w, id),
+            "quotaring" => w.Str("provider") == id,
             _ => false,
         });
+
+    public bool ShowGrokQuota() => ShowQuotaProvider("grok");
 
     private bool WidgetIncludesProvider(WidgetConfig w, string id)
     {
@@ -432,6 +434,9 @@ public sealed class OpenCodeConfig
     public bool PhoneApprovals { get; set; }
     /// <summary>Show recent OpenCode sessions on the AI sessions widget (off by default, like Cursor's).</summary>
     public bool Sessions { get; set; }
+    /// <summary>Also write the same session metadata to %LOCALAPPDATA%\PhoneBox\opencode-sessions.json on this PC.
+    /// No prompts or replies are saved; the file is only the list the phone already receives.</summary>
+    public bool SaveSessions { get; set; }
     /// <summary>How long the phone may answer before the prompt is left to OpenCode's own window on the desktop.</summary>
     public int TimeoutSec { get; set; } = 90;
     /// <summary>Only use the phone when the PC has been idle for a minute (OpenCode's own prompt is on the screen otherwise).</summary>
@@ -865,8 +870,8 @@ public sealed partial class ConfigStore(string path)
         c.Weather.Unit = WeatherUnitJsonConverter.Normalize(c.Weather.Unit);
         c.Weather.Model = WeatherModelJsonConverter.Normalize(c.Weather.Model);
         c.CodexBar ??= new();
-        // The same ids as the checkboxes in settings.html (cb_claude, cb_codex, cb_antigravity, cb_grok).
-        c.CodexBar.Providers = (c.CodexBar.Providers ?? []).Where(p => p is "claude" or "codex" or "antigravity" or "grok").Distinct().ToArray();
+        // The same ids as the checkboxes in settings.html (cb_claude, cb_codex, …).
+        c.CodexBar.Providers = (c.CodexBar.Providers ?? []).Where(p => CodexBarConfig.KnownProviders.Contains(p)).Distinct().ToArray();
         c.CodexBar.PageSize = Math.Clamp(c.CodexBar.PageSize, 0, 6);
         c.CodexBar.RotateInterval = Math.Clamp(c.CodexBar.RotateInterval, 2, 300);
         c.Night ??= new();
@@ -1291,7 +1296,9 @@ public sealed partial class ConfigStore(string path)
 
 public sealed class CodexBarConfig
 {
-    public string[] Providers { get; set; } = ["claude", "codex", "antigravity", "grok"];
+    /// <summary>Every provider PhoneBox can show in an AI quotas card or a quota ring.</summary>
+    internal static readonly string[] KnownProviders = ["claude", "codex", "antigravity", "grok", "opencode", "openclaude"];
+    public string[] Providers { get; set; } = ["claude", "codex", "antigravity", "grok", "opencode", "openclaude"];
     public bool Rotate { get; set; } = true;
     public int PageSize { get; set; } = 2;
     public int RotateInterval { get; set; } = 8;
