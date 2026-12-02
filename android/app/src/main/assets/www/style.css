@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg: #06080b;
   --card: rgba(255, 255, 255, 0.045);
   --card-hi: rgba(255, 255, 255, 0.075);
@@ -19,7 +19,7 @@
   color-scheme: dark;
 }
 
-/* themes (Settings › Display); --accent comes from the accent colour */
+/* themes (Settings â€º Display); --accent comes from the accent colour */
 body[data-theme="amoled"] { --bg: #000; --card: rgba(255, 255, 255, 0.035); --card-hi: rgba(255, 255, 255, 0.06); --line: rgba(255, 255, 255, 0.06); }
 body[data-theme="amoled"]::before { display: none; }
 body[data-theme="midnight"] { --bg: #060a17; --card: rgba(120, 150, 255, 0.07); --card-hi: rgba(120, 150, 255, 0.11); --line: rgba(140, 170, 255, 0.13); --muted: #8d97b8; }
@@ -55,7 +55,7 @@ body::before {
   pointer-events: none;
 }
 
-/* the wallpaper (Settings › Display): behind the pages, darkened by --wp-dim and blurred by --wp-blur; a blurred
+/* the wallpaper (Settings â€º Display): behind the pages, darkened by --wp-dim and blurred by --wp-blur; a blurred
    picture reaches past the screen's edges so the blur does not fade them out */
 #wallpaper {
   position: fixed;
@@ -96,13 +96,13 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 .grid {
   height: 100%;
   display: grid;
-  /* --pb-cols / --pb-rows come from the screen: 12 × 6 on a phone, more rows on a tablet. */
+  /* --pb-cols / --pb-rows come from the screen: 12 Ã— 6 on a phone, more rows on a tablet. */
   grid-template-columns: repeat(var(--pb-cols, 12), minmax(0, 1fr));
   grid-template-rows: repeat(var(--pb-rows, 6), minmax(0, 1fr));
   gap: 8px;
 }
 /* Widget coordinates are saved from the left edge in both the panel and the editor. */
-/* The pager scrolls by positive offsets (page i at i × width), so it stays left to right as well. */
+/* The pager scrolls by positive offsets (page i at i Ã— width), so it stays left to right as well. */
 [dir="rtl"] #pager { direction: ltr; }
 [dir="rtl"] #pager > .page { direction: rtl; }
 [dir="rtl"] .grid, [dir="rtl"] .ov-map { direction: ltr; }
@@ -135,7 +135,7 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 #dots .dot.aim i { background: rgba(255, 255, 255, 0.9); transform: scale(1.5); }
 #dots i { transition: width .25s, background .25s, transform .15s; }
 body.dots-hidden #dots { display: none; }
-/* the page bar (Settings › Display › Page navigation): the same buttons with the page's icon and name */
+/* the page bar (Settings â€º Display â€º Page navigation): the same buttons with the page's icon and name */
 #dots .dot-ic, #dots .dot-nm { display: none; }
 #dots.pagebar {
   gap: 4px; padding: 4px; border-color: var(--line); background: rgba(14, 17, 22, 0.94);
@@ -734,6 +734,8 @@ html.beat-3 .sess.busy .st, html.beat-4 .sess.shell .st, html.beat-2 .sess.waiti
   transition: transform .1s, filter .2s; overflow: hidden;
 }
 .key:active { transform: scale(.94); filter: brightness(1.3); }
+.key:focus-visible { outline: 3px solid var(--accent, #60a5fa); outline-offset: 2px; box-shadow: 0 0 0 6px rgba(96, 165, 250, .22); z-index: 2; }
+.key:focus-visible::after { box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
 .key .k-icon { font-size: clamp(16px, 7cqmin, 30px); line-height: 1; }
 .key .k-icon.k-icon-img img { display: block; width: 24px; height: 24px; width: clamp(16px, 7cqmin, 30px); height: clamp(16px, 7cqmin, 30px); object-fit: contain; border-radius: 6px; }
 .key .k-label { font-size: clamp(10px, 3.6cqmin, 14px); font-weight: 500; color: #e5e9ef; max-width: 92%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1038,7 +1040,7 @@ html.beat-4 .obs-pill.on .obs-led { box-shadow: 0 0 34px rgba(239, 68, 68, .9); 
 .dc-btn.busy, .dc-chan.busy { opacity: .55; }
 .dc-btn.mode.on { background: rgba(245, 158, 11, .2); border-color: rgba(245, 158, 11, .5); }
 .dc-warn { font-size: 12px; color: #fbbf24; padding: 4px 8px; border-left: 3px solid #f59e0b; background: rgba(245, 158, 11, .08); border-radius: 6px; }
-/* screen share: 🖥️ in the top row, then Discord's picker, the running apps, or Stop */
+/* screen share: ðŸ–¥ï¸ in the top row, then Discord's picker, the running apps, or Stop */
 .dc-btn.share.on { background: rgba(88, 101, 242, .28); border-color: rgba(88, 101, 242, .6); }
 .dc-share { flex: none; border: none; border-radius: 12px; background: #5865f2; color: #fff; font: inherit; font-weight: 700; padding: 10px; }
 .dc-share.stop { background: #da373c; }
@@ -1048,7 +1050,7 @@ html.beat-4 .obs-pill.on .obs-led { box-shadow: 0 0 34px rgba(239, 68, 68, .9); 
 .dc-hint { flex: none; font-size: 11px; color: var(--muted); }
 .dc-apps { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
 .dc-app { flex: none; border: none; background: rgba(255, 255, 255, .06); color: var(--text); border-radius: 9px; font: inherit; font-size: 13px; padding: 8px 10px; text-align: start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* chat (read-only): 💬 in the top row, then a channel picker and the messages */
+/* chat (read-only): ðŸ’¬ in the top row, then a channel picker and the messages */
 .dc-btn.chat { position: relative; }
 .dc-btn.chat.on { background: rgba(88, 101, 242, .28); border-color: rgba(88, 101, 242, .6); }
 .dc-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #f23f43; flex: none; }
@@ -1098,12 +1100,12 @@ html.beat-4 .obs-pill.on .obs-led { box-shadow: 0 0 34px rgba(239, 68, 68, .9); 
 .dc-server.open { flex: none; }
 .dc-server.open .dc-ico { width: 28px; height: 28px; font-size: 13px; }
 .dc-server.open { flex-direction: row; }
-.dc-server.here b::before { content: '● '; color: #3ba55d; }
+.dc-server.here b::before { content: 'â— '; color: #3ba55d; }
 .dc-server:active { transform: scale(.97); }
 .dc-chans { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; }
 .dc-chan { display: flex; flex-direction: column; align-items: flex-start; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .05); color: var(--text); border-radius: 10px; font: inherit; font-size: 13px; padding: 5px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dc-chan.cur { background: rgba(88, 101, 242, .28); border-color: rgba(88, 101, 242, .6); font-weight: 600; }
-/* favourites: the ★ bar above the servers, stars beside a server or channel while choosing */
+/* favourites: the â˜… bar above the servers, stars beside a server or channel while choosing */
 .dc-favbar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .dc-favhint { flex: 1; font-size: 11px; color: var(--muted); }
 .dc-favbtn { border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .05); color: var(--text); border-radius: 999px; font: inherit; font-size: 12px; padding: 3px 10px; }
@@ -1595,7 +1597,7 @@ html.beat-4 .w-onair.on .oa-sign { box-shadow: 0 0 34px rgba(239, 68, 68, .9); }
 #night { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 30; background: #000; display: none; flex-direction: column; align-items: center; justify-content: center; color: #4a3a33; }
 body.night #night { display: flex; }
 
-/* OLED burn-in protection (Settings › Display): with pixel shift the panel steps a few pixels every 2 minutes and the
+/* OLED burn-in protection (Settings â€º Display): with pixel shift the panel steps a few pixels every 2 minutes and the
    night clock drifts; with idle dim a dark layer covers the panel until it is touched. */
 body.shifted { transform: translate(var(--shift-x, 0px), var(--shift-y, 0px)); transition: transform 2s ease; }
 body.shifted #night > * { transform: translate(var(--night-x, 0), var(--night-y, 0)); transition: transform 3s ease; }
@@ -1831,7 +1833,7 @@ html.beat-3 .dc-mic.on { opacity: .7; }
 .dc-text { margin-top: 10px; font-size: 16px; max-width: 100%; max-height: 4.2em; overflow-y: auto; touch-action: pan-y; word-break: break-word; }
 .dc-text:empty { display: none; }
 .dc-note { margin-top: 6px; font-size: 13px; color: var(--muted); }
-/* Settings › Display › controls at the top (#181): the page dots and the Allow / Deny buttons move up, for a panel that
+/* Settings â€º Display â€º controls at the top (#181): the page dots and the Allow / Deny buttons move up, for a panel that
    stands below the screen, where the bottom edge is hard to reach */
 body.controls-top #dots { bottom: auto; top: 0; }
 body.controls-top #ptitle { top: 34px; }
@@ -1907,3 +1909,4 @@ body.controls-top .ap-foot { order: -1; margin-bottom: 4px; }
 .ly-note[hidden] { display: none; }
 .w-lyrics:not(.timed):not(.plain) .ly-note { margin: auto; }
 .ly-credit { position: absolute; right: 10px; top: 9px; font-size: 9px; letter-spacing: .1em; color: var(--dim); }
+

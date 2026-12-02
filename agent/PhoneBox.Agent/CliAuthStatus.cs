@@ -74,7 +74,11 @@ internal static class CliAuthStatus
             psi.FileName = Environment.GetEnvironmentVariable("ComSpec") ?? "cmd.exe";
             psi.ArgumentList.Add("/d");
             psi.ArgumentList.Add("/c");
-            psi.ArgumentList.Add($"\"{path}\" auth status --json");
+            // ArgumentList quotes each entry itself; adding quotes here makes cmd.exe see literal \" and fail.
+            psi.ArgumentList.Add(path);
+            psi.ArgumentList.Add("auth");
+            psi.ArgumentList.Add("status");
+            psi.ArgumentList.Add("--json");
         }
         else
         {
@@ -94,6 +98,12 @@ internal static class CliAuthStatus
             : new[] { tool };
         var dirs = (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries)
             .Concat(OperatingSystem.IsWindows() ? [] : new[] { "/opt/homebrew/bin", "/usr/local/bin", "/usr/bin" });
+        if (OperatingSystem.IsWindows())
+        {
+            // Services and scheduled tasks do not always inherit the user's npm shims directory.
+            var npm = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "npm");
+            if (!string.IsNullOrWhiteSpace(npm)) dirs = dirs.Append(npm);
+        }
         return dirs.SelectMany(d => names.Select(n => Path.Combine(d.Trim('"', ' '), n))).FirstOrDefault(File.Exists);
     }
 

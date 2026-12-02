@@ -148,6 +148,9 @@ public sealed class AgentConfig
         .Any(w => w.Type switch
         {
             "codexbar" or "quotas" => WidgetIncludesProvider(w, id),
+            "html" when string.Equals(w.Id, "quotas", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(w.Id, "codexbar", StringComparison.OrdinalIgnoreCase)
+                || w.Opt("providers") is { ValueKind: JsonValueKind.Array } => WidgetIncludesProvider(w, id),
             "clock" => w.Bool("status") != false && WidgetIncludesProvider(w, id),
             "quotaring" => w.Str("provider") == id,
             _ => false,

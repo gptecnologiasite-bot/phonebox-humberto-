@@ -298,7 +298,13 @@ public sealed partial class QuotaMonitor(ConfigStore config, ILogger<QuotaMonito
 
     internal bool IsOpenCodeEnabled() => IsProviderEnabled("opencode");
 
-    internal bool IsOpenClaudeEnabled() => IsProviderEnabled("openclaude");
+    /// <summary>
+    /// OpenClaude is polled when a native quota widget lists it, or when the global CodexBar provider list does —
+    /// an HTML quota page (which the panel renders as plain HTML) must not silently disable the CLI sign-in card.
+    /// </summary>
+    internal bool IsOpenClaudeEnabled() => config is null
+        || config.Get().CodexBar.Providers.Contains("openclaude")
+        || IsProviderEnabled("openclaude");
 
     /// <summary>Returns true when live Codex CLI polling is opted in and an enabled page shows Codex quotas.</summary>
     internal bool IsCodexLiveEnabled() => config is null
@@ -529,15 +535,56 @@ public sealed partial class QuotaMonitor(ConfigStore config, ILogger<QuotaMonito
         _opencode = await OpenCodeQuota.ReadAsync(services, now, ct);
     }
 
-    /// <summary>Reads the OpenClaude sign-in through its CLI. It exposes no quota numbers, so only presence is shown.</summary>
+    /// <summary>
+    /// Reads the OpenClaude sign-in through its CLI. The CLI has no quota command, so the card shows presence plus the
+    /// real token counters already recorded in the local session transcripts (same numbers `/usage` would count).
+    /// </summary>
     internal async Task RefreshOpenClaudeOnceAsync(CancellationToken ct)
     {
         if (!IsOpenClaudeEnabled()) { _openclaude = null; return; }
         var presence = await CliAuthStatus.ReadAsync("openclaude", ct, CliAuthRunner);
         if (presence is null) return; // keep the last good card on a transient CLI failure
+        var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        var usage = ReadOpenClaudeTokens();
+        CodexUsage? tokens = usage is null ? null : new CodexUsage(
+            Model: null, Effort: null, TotalInput: usage.Value.Input, TotalCached: usage.Value.Cached,
+            TotalOutput: usage.Value.Output, TotalReasoning: null, TotalTokens: usage.Value.Total,
+            LastInput: null, LastOutput: null, ContextWindow: null, UpdatedAt: now);
         _openclaude = new QuotaProvider("openclaude", "OpenClaude", presence.Plan, [], presence.Detail,
-            DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), null, Source: "openclaude-cli");
+            now, null, tokens, "openclaude-cli");
     }
+
+    /// <summary>Sums only the numeric `usage` counters in ~/.openclaude/projects/**/*.jsonl. Never reads prompts or tokens.</summary>
+    private static (long Input, long Output, long Cached, long Total)? ReadOpenClaudeTokens()
+    {
+        var home = Environment.GetEnvironmentVariable("OPENCLAUDE_HOME");
+        var root = string.IsNullOrWhiteSpace(home)
+            ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".openclaude", "projects")
+            : Path.Combine(home, "projects");
+        if (!Directory.Exists(root)) return null;
+        long input = 0, output = 0, cached = 0;
+        try
+        {
+            foreach (var file in Directory.EnumerateFiles(root, "*.jsonl", SearchOption.AllDirectories))
+            foreach (var line in File.ReadLines(file))
+            {
+                if (!line.Contains("\"usage\"")) continue;
+                using var doc = JsonDocument.Parse(line);
+                if (!doc.RootElement.TryGetProperty("message", out var msg) || msg.ValueKind != JsonValueKind.Object) continue;
+                if (!msg.TryGetProperty("usage", out var u) || u.ValueKind != JsonValueKind.Object) continue;
+                input += TokenCount(u, "input_tokens");
+                output += TokenCount(u, "output_tokens");
+                cached += TokenCount(u, "cache_read_input_tokens");
+            }
+        }
+        catch { return null; } // a broken transcript must not break the presence card
+        var total = input + output + cached;
+        return total > 0 ? (input, output, cached, total) : null;
+    }
+
+    private static long TokenCount(JsonElement usage, string name) =>
+        usage.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number
+        && v.TryGetInt64(out var n) && n > 0 ? n : 0;
 
     // ------------------------------------------------------------------ Claude
     // The usage endpoint is rate limited per account and shared with Claude Code, so every request counts:

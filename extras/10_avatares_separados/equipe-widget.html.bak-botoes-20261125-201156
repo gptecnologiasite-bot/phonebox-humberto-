@@ -1,0 +1,67 @@
+<style>
+  .eq{display:flex;flex-direction:column;gap:5px;height:100%;overflow:auto;color:#e8eef7;font:12px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+  .eq .t{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#93a4bb;border-bottom:1px solid #26344a;padding-bottom:5px}
+  .eq .m{display:flex;gap:7px;align-items:flex-start;border:1px solid #2b3c52;border-radius:9px;padding:6px;background:#1b2736}
+  .eq .m.yes{background:#34d3990f;border-color:#34d39966}
+  .eq .m.no{background:#f871710f;border-color:#f8717166}
+  .eq img{width:30px;height:30px;flex:0 0 auto;border-radius:50%;object-fit:cover;border:1px solid #3b4c63;background:#223}
+  .eq .b{flex:1;min-width:0}
+  .eq .b b{display:block;color:#5eead4;font-size:11px}
+  .eq .b small{display:block;color:#93a4bb;font-size:10px}
+  .eq .k{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+  .eq .k i{font-style:normal;font-size:9px;color:#9fd8cf;background:#5eead414;border:1px solid #5eead433;border-radius:999px;padding:1px 5px}
+  .eq .a{display:flex;gap:4px;margin-top:5px}
+  .eq button{font:700 10px/1.2 system-ui,sans-serif;padding:4px 7px;border-radius:6px;cursor:pointer;border:1px solid #33465f;background:#1d2a3a;color:#c8d6e6}
+  .eq button.y{border-color:#34d39977;background:#34d39925;color:#34d399}
+  .eq button.n{border-color:#f8717177;background:#f8717125;color:#f87171}
+  .eq .v{margin-top:3px;padding:7px 9px;border-radius:9px;text-align:center;font-weight:700;font-size:11px;background:#0f1620;border:1px solid #26344a;color:#93a4bb}
+  .eq .v.ok{background:#34d39918;border-color:#34d39966;color:#34d399}
+  .eq .v.bad{background:#f8717118;border-color:#f8717166;color:#f87171}
+</style>
+<div class="eq">
+  <div class="t">Aprovacao · PhoneBox 0.9.30 · USB/local</div>
+  <div id="eq-team"></div>
+  <div class="v" id="eq-tally">0/10 autorizações</div>
+</div>
+<script>
+(function(){
+  var base='/agent/api/shortcuts/icon?upload=true&id=';
+  var a=[
+    ['eq-01-humberto','Humberto Ribeiro','Coordenacao',['Pauta','Decisao','Ata']],
+    ['eq-02-carla','Carla Souza','Seguranca',['Segredos','Logs','Auth']],
+    ['eq-03-lucas','Lucas Ferreira','Backend / .NET',['Build','Endpoint','Parsing']],
+    ['eq-04-amanda','Amanda Lima','QA',['Testes','Regressao']],
+    ['eq-05-jose','Jose Santos','DevOps',['Publish','Backup','Rollback']],
+    ['eq-06-juliana','Juliana Alves','Produto',['Escopo','Valor']],
+    ['eq-07-roberto','Roberto Silva','Infra / Rede',['Localhost','ADB','Firewall']],
+    ['eq-08-fernanda','Fernanda Costa','UX',['Visual','Acessibilidade']],
+    ['eq-09-thiago','Thiago Oliveira','Operacoes',['Validacao','Monitoramento']],
+    ['eq-10-patricia','Patricia Mendes','TI / Compliance',['Registro','Politica','TI']]
+  ];
+  var d=Array(10).fill(null), box=document.getElementById('eq-team'), tally=document.getElementById('eq-tally');
+  function draw(){
+    box.innerHTML='';
+    a.forEach(function(x,i){
+      var row=document.createElement('div');
+      row.className='m'+(d[i]===true?' yes':d[i]===false?' no':'');
+      var img=document.createElement('img'); img.src=base+x[0]; img.alt='';
+      var b=document.createElement('div'); b.className='b';
+      var n=document.createElement('b'); n.textContent=x[1];
+      var r=document.createElement('small'); r.textContent=x[2];
+      var k=document.createElement('div'); k.className='k';
+      x[3].forEach(function(s){var e=document.createElement('i');e.textContent=s;k.appendChild(e);});
+      var acts=document.createElement('div'); acts.className='a';
+      var y=document.createElement('button'); y.textContent='✓ Autorizar'; y.className=d[i]===true?'y':'';
+      y.setAttribute('aria-label','Autorizar '+x[1]); y.onclick=function(){d[i]=true;draw();};
+      var no=document.createElement('button'); no.textContent='✕ Rejeitar'; no.className=d[i]===false?'n':'';
+      no.setAttribute('aria-label','Rejeitar '+x[1]); no.onclick=function(){d[i]=false;draw();};
+      acts.append(y,no); b.append(n,r,k,acts); row.append(img,b); box.appendChild(row);
+    });
+    var yes=d.filter(function(v){return v===true;}).length;
+    var no=d.filter(function(v){return v===false;}).length;
+    tally.textContent=yes+'/10 autorizações'+(no?' · '+no+' rejeição(ões)':yes===10?' · APROVADO':'');
+    tally.className='v'+(no?' bad':yes===10?' ok':'');
+  }
+  draw();
+})();
+</script>

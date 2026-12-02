@@ -179,6 +179,12 @@ internal static class OpenCodeSessions
             var model = Obj(e, "model") is { } m ? Str(m, "id") : null;
             var title = Str(e, "title") is { Length: > 0 } raw && raw.Trim().Length > 0 ? raw.Trim() : null;
             if (title is { Length: > SessionMonitor.MaxTitleChars }) title = title[..SessionMonitor.MaxTitleChars];
+            long? lastInputTokens = null;
+            long? contextWindow = null;
+            if (busy)
+            {
+                (lastInputTokens, contextWindow) = await ReadLastMessageTokensAsync(http, service, id, ct);
+            }
             // the title is only carried when the user shares session titles (Settings › General, like Claude's);
             // without it the widget falls back to the project name, and the Name never carries the title either
             list.Add(new AgentSession(
@@ -196,12 +202,52 @@ internal static class OpenCodeSessions
                 OutputTokens: output,
                 CachedInputTokens: cacheRead,
                 ReasoningTokens: tokens is { } tk5 ? Long(tk5, "reasoning") ?? 0 : 0,
+                LastInputTokens: lastInputTokens,
+                ContextWindow: contextWindow,
                 TurnStartedAt: busy ? busyAt : null,
                 Outcome: outcome,
                 LastTool: null, // the last tool lives in the messages, which are never fetched
                 Title: titles ? title : null)); // the widget shows the title as the label with the project folder under it
         }
         return list;
+    }
+
+    /// <summary>Last assistant message token counters for a session (used as "current context" in the widget).
+    /// Best-effort: any failure returns nulls so the session row still appears.</summary>
+    internal static async Task<(long? LastInput, long? ContextWindow)> ReadLastMessageTokensAsync(HttpClient http,
+        OpenCodeApprovals.ServiceInfo service, string sessionId, CancellationToken ct)
+    {
+        try
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, service.Url + "/api/session/" + Uri.EscapeDataString(sessionId) + "/message?limit=4");
+            request.Headers.Authorization = new AuthenticationHeaderValue("Basic",
+                Convert.ToBase64String(Encoding.UTF8.GetBytes($"opencode:{service.Password}")));
+            using var res = await http.SendAsync(request, ct);
+            if (!res.IsSuccessStatusCode) return (null, null);
+            using var doc = JsonDocument.Parse(await res.Content.ReadAsStringAsync(ct));
+            JsonElement? last = null;
+            IEnumerable<JsonElement> items = Array.Empty<JsonElement>();
+            if (doc.RootElement.ValueKind == JsonValueKind.Object
+                && doc.RootElement.TryGetProperty("data", out var data) && data.ValueKind == JsonValueKind.Array)
+                items = data.EnumerateArray();
+            else if (doc.RootElement.ValueKind == JsonValueKind.Array)
+                items = doc.RootElement.EnumerateArray();
+            foreach (var e in items)
+            {
+                if (Obj(e, "tokens") is not null) last = e;
+            }
+            if (last is not { } m) return (null, null);
+            var tokens = Obj(m, "tokens");
+            if (tokens is null) return (null, null);
+            var input = Long(tokens.Value, "input") ?? 0;
+            var output = Long(tokens.Value, "output") ?? 0;
+            var reasoning = Long(tokens.Value, "reasoning") ?? 0;
+            var cacheRead = Obj(tokens.Value, "cache") is { } c ? Long(c, "read") ?? 0 : 0;
+            var cacheWrite = Obj(tokens.Value, "cache") is { } c2 ? Long(c2, "write") ?? 0 : 0;
+            var total = input + output + reasoning + cacheRead + cacheWrite;
+            return (total > 0 ? total : null, null);
+        }
+        catch { return (null, null); }
     }
 
     // session ids look like ses_<random>; the tail is enough to tell two chats with the same title apart

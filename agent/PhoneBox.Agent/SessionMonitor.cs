@@ -807,5 +807,6 @@ public sealed partial class SessionMonitor(ILogger<SessionMonitor> log, ConfigSt
 /// <summary>The "work" data the phone gets, on the live stream and on the polling path alike: sessions and GitHub.</summary>
 public static class WorkFeed
 {
-    public static object Build(SessionMonitor sessions, GitHubMonitor gh) => new { sessions = sessions.Snapshot(), github = gh.Snapshot() };
+    public static object Build(SessionMonitor sessions, GitHubMonitor gh) =>
+        new { sessions = sessions.Snapshot(), github = gh.Snapshot(), activity = gh.Activity() };
 }

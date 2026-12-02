@@ -1,0 +1,137 @@
+<style>
+  .aq{height:100%;overflow:auto;padding:4px 10px 3px;color:#eef3fb;font:12px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:radial-gradient(900px 380px at 12% -15%,#3b2f6b55,transparent 65%),radial-gradient(760px 340px at 100% 0%,#0e749055,transparent 60%),linear-gradient(160deg,#101726,#0a0f1a 70%)}
+  .aq::-webkit-scrollbar{display:none}
+  .aq .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:3px}
+  .aq .brand{display:flex;flex-direction:column;min-width:0}
+  .aq .brand b{font-size:14px;letter-spacing:.14em;font-weight:800;line-height:1.1}
+  .aq .brand span{font-size:10px;color:#8fa2bd;white-space:nowrap}
+  .aq .live{display:flex;align-items:center;gap:6px;flex:0 0 auto;padding:4px 9px;border-radius:999px;border:1px solid #334a68;background:#1b2940aa;color:#cbd9ec;font-size:10px;white-space:nowrap}
+  .aq .live i{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:aqp 2.2s infinite}
+  .aq .live.err i{background:#fb7185;box-shadow:0 0 8px #fb7185}
+  @keyframes aqp{50%{opacity:.45;transform:scale(.82)}}
+  .aq .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;align-content:start}
+  @media(max-width:400px){.aq .grid{grid-template-columns:1fr}}
+  .aq .card{position:relative;overflow:hidden;min-width:0;padding:5px 8px 4px;border-radius:13px;border:1px solid #ffffff14;
+    background:linear-gradient(155deg,#ffffff0d,#ffffff04);box-shadow:0 8px 24px #00000026;backdrop-filter:blur(4px)}
+  .aq .card:before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--ac),transparent 78%)}
+  .aq .top{display:flex;align-items:center;gap:7px;min-width:0;margin-bottom:5px}
+  .aq .logo{flex:0 0 auto;width:25px;height:25px;display:grid;place-items:center;border-radius:8px;font-size:14px;font-weight:800;
+    color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent);border:1px solid color-mix(in srgb,var(--ac) 42%,transparent)}
+  .aq .nm{display:flex;flex-direction:column;min-width:0;flex:1}
+  .aq .nm b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aq .nm small{font-size:9px;color:#91a3bc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aq .up{flex:0 0 auto;font-size:9px;color:#7f91aa}
+  .aq .mid{display:flex;align-items:center;gap:10px;min-width:0}
+  .aq .ring{flex:0 0 48px;width:48px;height:48px;position:relative}
+  .aq .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .aq .ring circle{fill:none;stroke-width:6}
+  .aq .ring .bg{stroke:#ffffff12}
+  .aq .ring .fg{stroke:var(--ac);stroke-linecap:round;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--ac) 55%,transparent))}
+  .aq .ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:14px;font-weight:800;line-height:1}
+  .aq .ring small{font-size:9px;color:#9fb0c8;font-weight:600}
+  .aq .mi{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .aq .mi>b{font-size:11px;color:#e6edf8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aq .mi>small{font-size:9px;color:#8fa2bd}
+  .aq .cnt{font-size:9px;color:var(--ac)}
+  .aq .lims{display:flex;flex-direction:column;gap:2px;margin-top:5px;padding-top:4px;border-top:1px solid #ffffff0e}
+  .aq .lim{display:grid;grid-template-columns:minmax(0,1fr) 40px 26px;align-items:center;gap:4px;font-size:9px;color:#a9b9cf}
+  .aq .lim .ln{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aq .bar{height:4px;border-radius:99px;background:#ffffff12;overflow:hidden}
+  .aq .bar i{display:block;height:100%;width:var(--v);border-radius:99px;background:var(--ac)}
+  .aq .lim b{text-align:right;color:#dce6f4;font-size:9px}
+  .aq .lim.bad .bar i{background:#ef4444}.aq .lim.warn .bar i{background:#f59e0b}
+  .aq .msg{display:flex;align-items:center;gap:8px;min-height:50px;padding:5px 8px;border-radius:10px;border:1px solid #ffffff12;background:#ffffff08}
+  .aq .msg>span{flex:0 0 auto;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font-weight:800;font-size:12px}
+  .aq .msg div{min-width:0;display:flex;flex-direction:column}
+  .aq .msg b{font-size:11px}.aq .msg small{font-size:9px;color:#9aabc2;overflow-wrap:anywhere}
+  .aq .msg.ok>span{background:#34d39922;color:#34d399;border:1px solid #34d39955}
+  .aq .msg.err>span{background:#fb718522;color:#fb7185;border:1px solid #fb718555}
+  .aq .msg.na>span{background:#94a3b822;color:#94a3b8;border:1px solid #94a3b855}
+  .aq .tk{display:flex;align-items:center;gap:5px;margin-top:3px;padding:2px 5px;border-radius:7px;border:1px solid color-mix(in srgb,var(--ac) 25%,#ffffff12);background:color-mix(in srgb,var(--ac) 8%,#ffffff05);white-space:nowrap;overflow:hidden}
+  .aq .tk.muted{opacity:.62}
+  .aq .tk>b{color:var(--ac);font-size:8px;letter-spacing:.06em;white-space:nowrap}
+  .aq .tk span{font-size:8px;color:#93a4bb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aq .tk i{font-style:normal;font-weight:800;font-size:9px;color:#e8eef8;margin-right:2px}
+  .aq .empty{grid-column:1/-1;padding:28px 10px;text-align:center;color:#93a4bb;font-size:11px}
+</style>
+<div class="aq">
+  <div class="hd">
+    <div class="brand"><b>AI QUOTAS</b><span>PC · USB/localhost</span></div>
+    <div class="live" id="aqLive"><i></i><b>conectando…</b></div>
+  </div>
+  <div class="grid" id="aqGrid"></div>
+</div>
+<script>
+(function(){
+  var grid=document.getElementById('aqGrid'),live=document.getElementById('aqLive');
+  var ACC={claude:'#d97757',codex:'#e5e7eb',antigravity:'#38bdf8',opencode:'#a78bfa',grok:'#f8fafc',openclaude:'#f9a8d4',cursor:'#67e8f9'};
+  var GL={claude:'✳',codex:'◎',antigravity:'✦',opencode:'◈',grok:'✶',openclaude:'⧉',cursor:'◆'};
+  var qData=null,wData=null;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function dur(ms){ms=Math.max(0,Number(ms)||0);var m=Math.floor(ms/60000);if(m<60)return m+' min';var h=Math.floor(m/60);if(h<24)return h+' h '+(m%60)+' min';return Math.floor(h/24)+' d '+(h%24)+' h'}
+  function ago(ts){return ts?dur(Date.now()-ts)+' atrás':'—'}
+  function fmt(n){n=Number(n)||0;return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'k':String(n)}
+  function ring(p,ac){p=Math.max(0,Math.min(100,Number(p)||0));var r=26,c=2*Math.PI*r,o=c*(1-p/100);
+    return '<div class="ring" style="--ac:'+ac+'"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"></circle><circle class="fg" cx="32" cy="32" r="26" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+o.toFixed(1)+'"></circle></svg><b>'+Math.round(p)+'<small>%</small></b></div>'}
+  function lim(l,ac){var p=Number(l.percent)||0,sev=(l.severity==='critical'||p>=95)?' bad':(l.severity==='warning'||p>=80)?' warn':'';
+    return '<div class="lim'+sev+'" style="--ac:'+ac+'"><span class="ln">'+esc(l.label)+'</span><div class="bar"><i style="width:'+Math.max(0,Math.min(100,p))+'%"></i></div><b>'+Math.round(p)+'%</b></div>'}
+  function sessionTokens(){
+    var m={},ss=(wData&&wData.sessions)||[];
+    ss.forEach(function(s){
+      var k=String(s.tool||'').toLowerCase();
+      if(!k)return;
+      if(!m[k])m[k]={sessions:0,total:0,input:0,output:0,cached:0,reasoning:0};
+      var x=m[k];x.sessions++;
+      x.total+=Number(s.totalTokens)||0;x.input+=Number(s.inputTokens)||0;
+      x.output+=Number(s.outputTokens)||0;x.cached+=Number(s.cachedInputTokens)||0;
+      x.reasoning+=Number(s.reasoningTokens)||0;
+    });
+    return m;
+  }
+  function tokenStrip(p,s){
+    if(p.codex&&p.codex.totalTokens){var c=p.codex;
+      return '<div class="tk"><b>TOKENS</b><span><i>'+fmt(c.totalTokens)+'</i>total</span><span><i>'+fmt(c.totalCached)+'</i>cache</span></div>';
+    }
+    if(s&&s.total){
+      return '<div class="tk"><b>TOKENS</b><span><i>'+fmt(s.total)+'</i>total·'+s.sessions+'s</span><span><i>'+fmt(s.cached)+'</i>cache</span></div>';
+    }
+    return '<div class="tk muted"><b>TOKENS</b><span>sem contagem disponível</span></div>';
+  }
+  function card(p,s){
+    var ac=ACC[p.id]||'#a78bfa',gl=GL[p.id]||'◆',ls=p.limits||[],h='';
+    h+='<div class="card" style="--ac:'+ac+'"><div class="top"><span class="logo">'+gl+'</span><span class="nm"><b>'+esc(p.name||p.id)+'</b><small>'+esc(p.plan||p.id)+'</small></span><span class="up">'+ago(p.updatedAt)+'</span></div>';
+    if(ls.length){
+      var p0=ls[0];
+      h+='<div class="mid">'+ring(p0.percent,ac)+'<div class="mi"><b>'+esc(p0.label)+'</b><small>'+(p0.resetsAt?'reseta em '+dur(p0.resetsAt-Date.now()):'sem reset')+'</small>'+(ls.length>1?'<span class="cnt">+ '+(ls.length-1)+' janela(s)</span>':'')+'</div></div>';
+      if(ls.length>1)h+='<div class="lims">'+ls.slice(1,4).map(function(l){return lim(l,ac)}).join('')+'</div>';
+    }else if(p.pending){
+      h+='<div class="msg na"><span>•</span><div><b>Aguardando dados</b><small>'+esc(p.pending)+'</small></div></div>';
+    }else if(p.error){
+      h+='<div class="msg err"><span>!</span><div><b>Sem dados</b><small>'+esc(p.error)+'</small></div></div>';
+    }else{
+      h+='<div class="msg ok"><span>✓</span><div><b>Conectado</b><small>'+esc(p.extra||'Disponível')+'</small></div></div>';
+    }
+    h+=tokenStrip(p,s);
+    return h+'</div>';
+  }
+  function draw(){
+    var q=qData||{},ps=q.providers||[],sm=sessionTokens();
+    var all=ps.slice();
+    if(!all.some(function(p){return String(p.id).toLowerCase()==='openclaude'})){
+      all.push({id:'openclaude',name:'OpenClaude',plan:'CLI · auth',limits:[],pending:'Não reportado pelo agente',updatedAt:null});
+    }
+    var lim=all.filter(function(p){return (p.limits||[]).length}).length;
+    var err=all.filter(function(p){return !!p.error}).length;
+    live.className='live'+(err?' err':'');
+    live.innerHTML='<i></i><b>'+all.length+' provedores · '+lim+' com limite'+(err?' · '+err+' erro':'')+'</b>';
+    grid.innerHTML=all.map(function(p){return card(p,sm[String(p.id).toLowerCase()])}).join('');
+  }
+  window.phonebox.on('quotas',function(v){qData=v;draw()});
+  window.phonebox.on('work',function(v){wData=v;draw()});
+  setInterval(draw,30000);
+  qData=window.phonebox.data&&window.phonebox.data.quotas;
+  wData=window.phonebox.data&&window.phonebox.data.work;
+  draw();
+})();
+</script>
